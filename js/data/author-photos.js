@@ -1180,11 +1180,12 @@
     "tayeb-salih": "assets/authors/al-tayeb-salih.png",
     "yusuf-idris": "assets/authors/youssef-idris.png",
     "ghassan-kanafani": "assets/authors/ghassan-kanafani.png",
-    "yahya-haqqi": "assets/authors/yahya-haqqi.png"
+    "yahya-haqqi": "assets/authors/yahya-haqqi.png",
+    "anis-mansour": "assets/authors/anis-mansour.png"
   };
   [window.LibraryArabicAuthors || [], window.LibraryWorldAuthors || []].forEach(function (list) {
     list.forEach(function (a) {
-      if (a.id === 'abbas-mahmoud-al-aqqad' || a.id === 'dante' || a.id === 'mahmoud-darwish' || a.id === 'tayeb-salih' || a.id === 'yusuf-idris' || a.id === 'ghassan-kanafani' || a.id === 'yahya-haqqi') a.portraitSrc = photos[a.id];
+      if (a.id === 'abbas-mahmoud-al-aqqad' || a.id === 'dante' || a.id === 'mahmoud-darwish' || a.id === 'tayeb-salih' || a.id === 'yusuf-idris' || a.id === 'ghassan-kanafani' || a.id === 'yahya-haqqi' || a.id === 'anis-mansour') a.portraitSrc = photos[a.id];
       else if (!a.portraitSrc && photos[a.id]) a.portraitSrc = photos[a.id];
     });
   });
