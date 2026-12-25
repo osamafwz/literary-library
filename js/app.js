@@ -226,13 +226,40 @@
               '<div class="hero-stat"><span class="hero-stat__value">PDF</span><span class="hero-stat__label">العمل الكامل للتحميل</span></div>' +
             '</div>' +
           '</div>' +
-          '<div class="hero-cover-fan" aria-label="أغلفة مختارة من سور الأزبكية">' +
-            '<a class="hero-fan-book hero-fan-book--1" href="#/work/h85847308"><img src="assets/fan/qasr-al-shawq.png" alt="غلاف قصر الشوق" /></a>' +
-            '<a class="hero-fan-book hero-fan-book--2" href="#/work/g61345-1"><img src="assets/fan/kalimat-al-sirr.png" alt="غلاف كلمة السر" /></a>' +
-            '<a class="hero-fan-book hero-fan-book--3" href="#/work/g118943-1"><img src="assets/fan/al-komedia-al-ilahiya-al-jahim.png" alt="غلاف الكوميديا الإلهية: الجحيم" /></a>' +
-            '<a class="hero-fan-book hero-fan-book--4" href="#/work/g672-1"><img src="assets/fan/al-fil-al-azraq.png" alt="غلاف الفيل الأزرق" /></a>' +
-            '<a class="hero-fan-book hero-fan-book--5" href="#/work/love-in-the-time-of-cholera"><img src="assets/fan/al-hubb-fi-zaman-al-kolera.png" alt="غلاف الحب في زمن الكوليرا" /></a>' +
-            '<div class="hero-fan-badge"><strong>' + stats.totalWorks + '</strong><span>عملًا للتحميل المباشر</span></div>' +
+          '<div class="hero-marquee" aria-label="أغلفة مختارة من سور الأزبكية">' +
+            '<div class="hero-marquee-track">' +
+              '<a class="hero-marquee-book" href="#/work/h85847308"><img src="assets/fan/qasr-al-shawq.png" alt="غلاف قصر الشوق" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g61345-1"><img src="assets/fan/kalimat-al-sirr.png" alt="غلاف كلمة السر" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g118943-1"><img src="assets/fan/al-komedia-al-ilahiya-al-jahim.png" alt="غلاف الكوميديا الإلهية: الجحيم" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g672-1"><img src="assets/fan/al-fil-al-azraq.png" alt="غلاف الفيل الأزرق" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/love-in-the-time-of-cholera"><img src="assets/fan/al-hubb-fi-zaman-al-kolera.png" alt="غلاف الحب في زمن الكوليرا" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/awlad-haratina"><img src="https://8ghrb.com/wp-content/uploads/2015/09/226.jpg" alt="غلاف أولاد حارتنا" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g463-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/6772664.jpg" alt="غلاف عمارة يعقوبيان" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g2701-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/97533751.jpg" alt="غلاف أرض زيكولا" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g495-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/6925580.jpg" alt="غلاف الخيميائي" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g3935-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/c42d6673-cd09-41f3-b983-9658fef28d97.jpg" alt="غلاف هاري بوتر وحجر الفيلسوف" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g1016-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/Coded.jpg" alt="غلاف شيفرة دافنشي" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g309-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/Books_LI3MH51.jpg" alt="غلاف قواعد العشق الأربعون" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/one-hundred-years-of-solitude"><img src="https://8ghrb.com/wp-content/uploads/2020/01/22-63.jpg" alt="غلاف مئة عام من العزلة" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g29912-1"><img src="https://8ghrb.com/wp-content/uploads/2016/05/22-473.png" alt="غلاف الأمير الصغير" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/nineteen-eighty-four"><img src="https://8ghrb.com/wp-content/uploads/2015/06/157555492.jpg" alt="غلاف 1984" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/h85847308" aria-hidden="true" tabindex="-1"><img src="assets/fan/qasr-al-shawq.png" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g61345-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/kalimat-al-sirr.png" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g118943-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/al-komedia-al-ilahiya-al-jahim.png" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g672-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/al-fil-al-azraq.png" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/love-in-the-time-of-cholera" aria-hidden="true" tabindex="-1"><img src="assets/fan/al-hubb-fi-zaman-al-kolera.png" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/awlad-haratina" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/09/226.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g463-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/6772664.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g2701-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/97533751.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g495-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/6925580.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g3935-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/c42d6673-cd09-41f3-b983-9658fef28d97.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g1016-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/Coded.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g309-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/Books_LI3MH51.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/one-hundred-years-of-solitude" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2020/01/22-63.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g29912-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2016/05/22-473.png" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/nineteen-eighty-four" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/157555492.jpg" alt="" loading="lazy" /></a>' +
+            '</div>' +
+            '<div class="hero-marquee-badge"><strong>' + stats.totalWorks + '</strong><span>عملًا للتحميل المباشر</span></div>' +
           '</div>' +
         '</div>' +
       '</section>' +
