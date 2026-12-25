@@ -159,11 +159,37 @@
   // =========================================================================
   // Page Renderers
   // =========================================================================
+
+  // مجموعة أدباء الصفحة الرئيسية: 20 أديبًا بالضبط، كلهم بصورة.
+  // تبدأ بالمميّزين (نجيب محفوظ أولهم) بالتناوب عربي/عالمي كما كانت،
+  // ثم تُستكمل بالأعلى أهمية وتأثيرًا ممن لهم صورة، بالتناوب بين القسمين.
+  function getHomeFeaturedAuthors() {
+    var TARGET = 20;
+    var picks = Catalog.getFeaturedAuthors().filter(function (a) {
+      return a.portraitSrc && typeof a.portraitSrc === 'string';
+    });
+    var picked = {};
+    picks.forEach(function (a) { picked[a.id] = true; });
+
+    var queues = ['arabic', 'world'].map(function (sectionId) {
+      return Catalog.getAuthors({ sectionId: sectionId }).filter(function (a) {
+        return !picked[a.id] && a.portraitSrc && typeof a.portraitSrc === 'string';
+      });
+    });
+
+    while (picks.length < TARGET && (queues[0].length || queues[1].length)) {
+      for (var i = 0; i < queues.length && picks.length < TARGET; i++) {
+        if (queues[i].length) picks.push(queues[i].shift());
+      }
+    }
+    return picks.slice(0, TARGET);
+  }
+
   function renderHomePage() {
     updateDocumentTitle('');
     var stats = Catalog.getStats();
     var genres = (Catalog.meta && Catalog.meta.genres) || [];
-    var featuredAuthors = Catalog.getFeaturedAuthors(8);
+    var featuredAuthors = getHomeFeaturedAuthors();
     var featuredWorks = Catalog.getFeaturedWorks(8);
 
     var popularChips = ['نجيب محفوظ', 'طه حسين', 'دوستويفسكي', 'شكسبير', 'محمود درويش', 'ماركيز'];
