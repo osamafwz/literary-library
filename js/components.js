@@ -299,7 +299,7 @@
           '<div class="footer-grid">' +
             '<div>' +
               '<a class="brand-link" href="#/">' +
-                Icons.logoMark({ size: 52 }) +
+                Icons.logoMark({ size: 84, className: 'logo-footer' }) +
                 '<span class="brand-text">' +
                   '<span class="brand-title">سور الأزبكية</span>' +
                   '<span class="brand-subtitle">أي كتاب ببلاش</span>' +
