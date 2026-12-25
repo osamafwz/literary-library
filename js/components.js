@@ -392,7 +392,7 @@
     var recent = Storage.getRecentSearches();
     return (
       '<div class="modal-backdrop" data-action="close-overlay" role="dialog" aria-modal="true" aria-label="البحث في المكتبة الأدبية">' +
-        '<div class="modal-dialog" onclick="event.stopPropagation()">' +
+        '<div class="modal-dialog">' +
           '<div class="search-modal-input-row">' +
             Icons.search({ size: 20 }) +
             '<input id="search-modal-input" class="search-modal-input" type="search" placeholder="ابحث عن أديب، رواية، مسرحية، ديوان، كتاب فكري..." autocomplete="off" />' +
@@ -431,7 +431,7 @@
     var genres = (Catalog.meta && Catalog.meta.genres) || [];
     return (
       '<div class="drawer-backdrop" data-action="close-overlay" role="dialog" aria-modal="true" aria-label="القائمة الرئيسية">' +
-        '<div class="drawer-panel" onclick="event.stopPropagation()">' +
+        '<div class="drawer-panel">' +
           '<div class="drawer-header">' +
             '<span class="brand-title">المكتبة الأدبية</span>' +
             '<button type="button" class="icon-btn" data-action="close-overlay" aria-label="إغلاق القائمة">' + Icons.close({ size: 20 }) + '</button>' +
@@ -456,7 +456,7 @@
   function renderConfirmModal(title, message, confirmActionAttr) {
     return (
       '<div class="modal-backdrop" data-action="close-overlay" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
-        '<div class="modal-dialog modal-dialog--sm" onclick="event.stopPropagation()">' +
+        '<div class="modal-dialog modal-dialog--sm">' +
           '<div class="modal-header">' +
             '<h2 class="modal-title">' + esc(title) + '</h2>' +
             '<button type="button" class="icon-btn" data-action="close-overlay" aria-label="إغلاق">' + Icons.close({ size: 18 }) + '</button>' +

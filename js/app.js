@@ -1044,6 +1044,8 @@
       return;
     }
     if (action === 'close-overlay') {
+      var isBackdrop = actionEl.classList && (actionEl.classList.contains('modal-backdrop') || actionEl.classList.contains('drawer-backdrop'));
+      if (isBackdrop && e.target !== actionEl) return;
       closeOverlay();
       return;
     }
