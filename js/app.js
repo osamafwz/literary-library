@@ -173,7 +173,7 @@
           '<div class="hero__content">' +
             '<div class="hero__eyebrow">خزانة الأدب والفكر الإنساني</div>' +
             '<h1 class="hero__title">رحاب الكلمة الخالدة، من عيون الأدب العربي والعالمي</h1>' +
-            '<p class="hero__lead">تصفّح أعلام الأدب المصري والعربي وروائع الأدب العالمي عبر خمسة فروع كبرى، مرتّبين حسب الأكثر أهمية وتأثيراً، مع روابط العمل الكامل للأعمال العالمية.</p>' +
+            '<p class="hero__lead">تصفّح أعلام الأدب المصري والعربي وروائع الأدب العالمي عبر خمسة فروع كبرى، مرتّبين حسب الأكثر أهمية وتأثيراً، مع تحميل العمل الكامل بصيغة PDF.</p>' +
             '<form class="hero-search" data-action="hero-search-form" autocomplete="off">' +
               '<div class="hero-search__box">' +
                 '<span class="hero-search__icon">' + Icons.search({ size: 20 }) + '</span>' +
@@ -192,7 +192,7 @@
               '<div class="hero-stat"><span class="hero-stat__value">' + stats.totalAuthors + '</span><span class="hero-stat__label">أديباً ومفكراً</span></div>' +
               '<div class="hero-stat"><span class="hero-stat__value">' + stats.totalWorks + '</span><span class="hero-stat__label">عملاً أدبياً</span></div>' +
               '<div class="hero-stat"><span class="hero-stat__value">' + stats.totalGenres + '</span><span class="hero-stat__label">فروع رئيسية</span></div>' +
-              '<div class="hero-stat"><span class="hero-stat__value">روابط</span><span class="hero-stat__label">العمل الكامل على الويب</span></div>' +
+              '<div class="hero-stat"><span class="hero-stat__value">PDF</span><span class="hero-stat__label">العمل الكامل للتحميل</span></div>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -228,9 +228,9 @@
                 '<div class="portal-card__scrim"></div>' +
               '</div>' +
               '<div class="portal-card__body">' +
-                '<div class="portal-card__tag">' + Icons.globe({ size: 14 }) + ' القسم الثاني · روابط العمل الكامل</div>' +
+                '<div class="portal-card__tag">' + Icons.globe({ size: 14 }) + ' القسم الثاني · تحميل PDF</div>' +
                 '<h3 class="portal-card__title">الأدب العالمي</h3>' +
-                '<p class="portal-card__desc">أعظم الأدباء العالميين عبر التاريخ، مع روابط العمل الكامل في صفحة كل عمل: الترجمة العربية والنسخة بلغتها الأصلية متى توفرتا.</p>' +
+                '<p class="portal-card__desc">أعظم الأدباء العالميين عبر التاريخ، مع زر تحميل PDF في صفحة كل عمل.</p>' +
                 '<div class="portal-card__footer">' +
                   '<span class="portal-card__counts">' + esc(UI.formatAuthorsCount(stats.world.authorsTotal)) + ' · ' + esc(UI.formatWorksCount(stats.world.worksTotal)) + '</span>' +
                   '<span class="portal-card__arrow">دخول القسم ' + Icons.arrowLeft({ size: 16 }) + '</span>' +
@@ -290,7 +290,7 @@
             '<div class="section-header__kicker">رف المختارات</div>' +
             '<h2 class="section-header__title">روائع خالدة من القسمين</h2>' +
             '<div class="ornament-rule"><span class="ornament-diamond"></span></div>' +
-            '<p class="section-header__desc">تظهر أعمال الأدب العالمي بشارة <strong style="color:var(--world-link);">روابط كاملة</strong> للدلالة على روابط الترجمة العربية والعمل الأصلي.</p>' +
+            '<p class="section-header__desc">في صفحة كل عمل زر واضح لتحميل العمل الكامل بصيغة PDF.</p>' +
           '</div>' +
           '<div class="works-grid">' +
             featuredWorks.map(function (w) { return UI.renderWorkCard(w); }).join('') +
@@ -386,7 +386,7 @@
           UI.renderBreadcrumbs(breadcrumbs) +
           '<div class="section-masthead__kicker">' +
             (sectionId === 'world' ? Icons.globe({ size: 14 }) : Icons.feather({ size: 14 })) +
-            ' ' + (sectionId === 'world' ? 'روابط كاملة: عربي + اللغة الأصلية' : 'المصريون ومشاهير الأدب العربي') +
+            ' ' + (sectionId === 'world' ? 'أعمال عالمية للتحميل PDF' : 'المصريون ومشاهير الأدب العربي') +
           '</div>' +
           '<h1 class="section-masthead__title">' + esc(section.titleAr) + (genreMeta ? ' — ' + esc(genreMeta.titleAr) : '') + '</h1>' +
           '<p class="section-masthead__desc">' + esc(genreMeta ? genreMeta.descriptionAr : section.descriptionAr) + '</p>' +
@@ -473,7 +473,7 @@
           '</div>' +
           '<div class="results-summary" aria-live="polite">' +
             '<span>عرض <strong>' + filteredAuthors.length + '</strong> ' + (filteredAuthors.length === 1 ? 'أديب' : (filteredAuthors.length === 2 ? 'أديبان' : (filteredAuthors.length <= 10 ? 'أدباء' : 'أديباً'))) + '</span>' +
-            '<span style="font-size:0.84rem;">اضغط على صورة الأديب لعرض جميع أعماله وروابطها الكاملة</span>' +
+            '<span style="font-size:0.84rem;">اضغط على صورة الأديب لعرض جميع أعماله</span>' +
           '</div>' +
           gridHtml +
         '</div>' +
@@ -540,31 +540,7 @@
           '<div class="author-hero__grid">' +
             '<div class="author-hero__portrait-col">' +
               UI.renderAuthorPortrait(author, { large: true }) +
-              (author.portraitSourceUrl ? '<p style="font-size:.78rem;opacity:.72;text-align:center;margin-top:8px;">مصدر الصورة: <a href="' + esc(author.portraitSourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(author.portraitCredit || 'المصدر على الويب') + '</a></p>' : '') +
             '</div>' +
-            '<div>' +
-              '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--space-3);">' +
-                '<span class="badge badge--' + esc(author.sectionId) + '">' + esc(section ? section.titleAr : '') + '</span>' +
-                (author.genres || []).map(function (gid) {
-                  var gm = Catalog.getGenre(gid);
-                  return '<span class="badge badge--branch" data-branch="' + esc(gid) + '">' + esc(gm ? gm.titleAr : gid) + '</span>';
-                }).join('') +
-                (typeof author.importanceRank === 'number'
-                  ? '<span class="badge badge--brass">الترتيب #' + author.importanceRank + ' في القسم</span>'
-                  : '') +
-              '</div>' +
-              '<h1 class="author-hero__name">' + esc(author.nameAr) + '</h1>' +
-              (author.nameOriginal
-                ? '<p class="author-hero__latin ltr-isolate" lang="' + esc(author.originalLanguage || 'en') + '">' + esc(author.nameOriginal) + '</p>'
-                : '') +
-              '<div class="author-meta-bar">' +
-                '<div><div class="author-meta-item__label">الحقبة الحياتية</div><div class="author-meta-item__value">' + esc(author.lifespanLabel || '') + '</div></div>' +
-                '<div><div class="author-meta-item__label">البلد</div><div class="author-meta-item__value">' + esc(author.countryAr || '') + '</div></div>' +
-                (lang ? '<div><div class="author-meta-item__label">اللغة الأصلية</div><div class="author-meta-item__value">' + esc(lang.labelAr) + '</div></div>' : '') +
-                (era ? '<div><div class="author-meta-item__label">العصر الأدبي</div><div class="author-meta-item__value">' + esc(era.titleAr) + '</div></div>' : '') +
-                '<div><div class="author-meta-item__label">الأعمال المتاحة</div><div class="author-meta-item__value">' + esc(UI.formatWorksCount(allAuthorWorks.length)) + '</div></div>' +
-              '</div>' +
-              '<div class="prose">' + UI.renderBioParagraphs(author.bioAr || author.shortBioAr) + '</div>' +
               awardsHtml +
               '<div class="author-actions">' +
                 '<button type="button" class="btn ' + (isSavedAuthor ? 'btn--primary is-saved' : 'btn--secondary') + '" data-action="toggle-save-author" data-author-id="' + esc(author.id) + '">' +
@@ -585,8 +561,8 @@
             '<div class="section-header__kicker">الأعمال الكاملة في المكتبة</div>' +
             '<h2 class="section-header__title">أعمال ' + esc(author.nameAr) + ' (' + visibleWorks.length + ')</h2>' +
             (author.sectionId === 'world'
-              ? '<p class="section-header__desc" style="margin:6px 0 0;">اختر أي عمل للدخول إلى صفحته وفتح روابط الترجمة العربية أو النسخة بلغتها الأصلية على الويب.</p>'
-              : '<p class="section-header__desc" style="margin:6px 0 0;">اختر أي عمل للدخول إلى صفحته وفتح رابط العمل الكامل على الويب.</p>') +
+              ? '<p class="section-header__desc" style="margin:6px 0 0;">اختر أي عمل للدخول إلى صفحته وتحميله بصيغة PDF.</p>'
+              : '<p class="section-header__desc" style="margin:6px 0 0;">اختر أي عمل للدخول إلى صفحته وتحميله بصيغة PDF.</p>') +
           '</div>' +
           genreFilterHtml +
           (visibleWorks.length
@@ -647,7 +623,7 @@
           '<div class="work-detail__grid">' +
             '<aside class="work-detail__aside">' +
               UI.renderWorkCover(work, author, { hero: true }) +
-              '<div class="work-detail__aside-actions">' +
+              '<div class="work-detail__aside-actions">' + UI.renderPdfDownloadButton(work, 'pdf-download-btn--aside') +
                 '<button type="button" class="btn ' + (isSaved ? 'btn--primary is-saved' : 'btn--secondary') + ' btn--block" data-action="toggle-save-work" data-work-id="' + esc(work.id) + '">' +
                   (isSaved ? Icons.bookmarkFilled({ size: 16 }) : Icons.bookmark({ size: 16 })) +
                   ' ' + (isSaved ? 'محفوظ في مكتبتك' : 'حفظ في مكتبتي') +
@@ -662,7 +638,7 @@
                 '<span class="badge badge--' + esc(work.sectionId) + '">' + esc(section ? section.titleAr : '') + '</span>' +
                 '<span class="badge badge--branch" data-branch="' + esc(work.genreId) + '">' + esc(genre ? genre.titleAr : '') + '</span>' +
                 '<span class="badge badge--brass">' + esc(work.publicationYearLabel || String(work.publicationYear || '')) + '</span>' +
-                (isWorld ? '<span class="badge badge--world">' + Icons.globe({ size: 12 }) + ' روابط العمل الكامل</span>' : '') +
+                (isWorld ? '<span class="badge badge--world">' + Icons.globe({ size: 12 }) + ' PDF</span>' : '') +
               '</div>' +
               '<h1 class="work-detail__title">' + esc(work.titleAr) + '</h1>' +
               (isWorld && work.titleOriginal
@@ -871,33 +847,31 @@
   }
 
   function renderGuidePage() {
-    updateDocumentTitle('دليل روابط الأعمال الكاملة');
+    updateDocumentTitle('دليل الأعمال');
     var rows = Catalog.allWorks.map(function (w) {
-      var auth = Catalog.getAuthorById(w.authorId);
-      return { work: w, author: auth, links: Array.isArray(w.externalLinks) ? w.externalLinks : [] };
+      return { work: w, author: Catalog.getAuthorById(w.authorId), download: w.pdfDownload || null };
     });
     var qNorm = Search.normalizeArabic(guideFilter.query || '');
     var filtered = rows.filter(function (r) {
       if (guideFilter.sectionId !== 'all' && r.work.sectionId !== guideFilter.sectionId) return false;
-      if (guideFilter.status === 'ready' && !r.links.length) return false;
-      if (guideFilter.status === 'pending' && r.links.length) return false;
-      if (qNorm && !Search.matchesQuery([r.work.titleAr, r.work.titleOriginal || '', r.author ? r.author.nameAr : ''].join(' '), qNorm)) return false;
+      if (guideFilter.status === 'ready' && !(r.download && r.download.pdfUrl)) return false;
+      if (guideFilter.status === 'pending' && r.download && r.download.pdfUrl) return false;
+      if (qNorm && !Search.matchesQuery([r.work.titleAr, r.work.titleOriginal || '', r.author ? r.author.nameAr : '', r.download && r.download.publisher ? r.download.publisher : ''].join(' '), qNorm)) return false;
       return true;
     });
-    var withLinks = rows.filter(function (r) { return r.links.length; }).length;
+    var ready = rows.filter(function (r) { return r.download && r.download.pdfUrl; }).length;
     return '<section class="section-masthead"><div class="container section-masthead__inner">' +
-      UI.renderBreadcrumbs([{ label: 'الرئيسية', href: '#/' }, { label: 'دليل روابط الأعمال الكاملة' }]) +
-      '<h1 class="section-masthead__title">دليل روابط الأعمال الكاملة</h1>' +
-      '<p class="section-masthead__desc">المكتبة تجمع روابط الأعمال الكاملة من مصادرها على الويب فقط، ولا تستضيف ملفات PDF.</p>' +
-      '<div class="section-masthead__stats"><span>' + rows.length + ' عملًا</span><span>' + withLinks + ' له رابط</span><span>' + (rows.length - withLinks) + ' بلا رابط موثوق بعد</span></div></div></section>' +
+      UI.renderBreadcrumbs([{ label: 'الرئيسية', href: '#/' }, { label: 'دليل الأعمال' }]) +
+      '<h1 class="section-masthead__title">دليل الأعمال</h1>' +
+      '<p class="section-masthead__desc">ابحث عن العمل واضغط «حمّل PDF» ليبدأ التحميل مباشرة.</p>' +
+      '<div class="section-masthead__stats"><span>' + rows.length + ' عملًا</span><span>' + ready + ' متاحًا للتحميل</span><span>' + (rows.length - ready) + ' غير متاح حاليًا</span></div></div></section>' +
       '<section class="page-section"><div class="container"><div class="filters-bar"><div class="filters-row">' +
-      '<div class="filter-field" style="flex:1.5;min-width:220px;"><label class="filter-field__label" for="guide-filter-query">بحث</label><input id="guide-filter-query" class="input" type="search" value="' + esc(guideFilter.query) + '" placeholder="اسم العمل أو المؤلف..." /></div>' +
+      '<div class="filter-field" style="flex:1.5;min-width:220px;"><label class="filter-field__label" for="guide-filter-query">بحث</label><input id="guide-filter-query" class="input" type="search" value="' + esc(guideFilter.query) + '" placeholder="اسم العمل أو المؤلف أو الناشر..." /></div>' +
       '<div class="filter-field"><label class="filter-field__label" for="guide-filter-section">القسم</label><select id="guide-filter-section" class="select"><option value="all"' + (guideFilter.sectionId === 'all' ? ' selected' : '') + '>القسمين</option><option value="arabic"' + (guideFilter.sectionId === 'arabic' ? ' selected' : '') + '>الأدب العربي</option><option value="world"' + (guideFilter.sectionId === 'world' ? ' selected' : '') + '>الأدب العالمي</option></select></div>' +
-      '<div class="filter-field"><label class="filter-field__label" for="guide-filter-status">الحالة</label><select id="guide-filter-status" class="select"><option value="all"' + (guideFilter.status === 'all' ? ' selected' : '') + '>الكل</option><option value="ready"' + (guideFilter.status === 'ready' ? ' selected' : '') + '>له رابط</option><option value="pending"' + (guideFilter.status === 'pending' ? ' selected' : '') + '>بلا رابط</option></select></div>' +
-      '</div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>العمل</th><th>المؤلف</th><th>روابط العمل الكامل</th></tr></thead><tbody>' +
+      '<div class="filter-field"><label class="filter-field__label" for="guide-filter-status">الحالة</label><select id="guide-filter-status" class="select"><option value="all"' + (guideFilter.status === 'all' ? ' selected' : '') + '>الكل</option><option value="ready"' + (guideFilter.status === 'ready' ? ' selected' : '') + '>متاح للتحميل</option><option value="pending"' + (guideFilter.status === 'pending' ? ' selected' : '') + '>غير متاح</option></select></div>' +
+      '</div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>العمل</th><th>المؤلف</th><th>الناشر</th><th>التحميل</th></tr></thead><tbody>' +
       filtered.map(function (r) {
-        return '<tr><td><a href="#/work/' + encodeURIComponent(r.work.id) + '">' + esc(r.work.titleAr) + '</a></td><td>' + esc(r.author ? r.author.nameAr : '') + '</td><td>' +
-          (r.links.length ? r.links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.source) + ' ↗</a>'; }).join(' · ') : 'لا رابط موثوق بعد') + '</td></tr>';
+        return '<tr><td><a href="#/work/' + encodeURIComponent(r.work.id) + '">' + esc(r.work.titleAr) + '</a></td><td>' + esc(r.author ? r.author.nameAr : '') + '</td><td>' + esc(r.download && r.download.publisher ? r.download.publisher : '—') + '</td><td>' + UI.renderPdfDownloadButton(r.work, 'pdf-download-btn--small') + '</td></tr>';
       }).join('') + '</tbody></table></div></div></section>';
   }
 
@@ -954,6 +928,16 @@
     mainEl.innerHTML = html;
 
     // Bind portrait fallback error handlers safely (no inline onerror XSS risk)
+    var coverImgs = mainEl.querySelectorAll('img[data-cover-fallback="true"]');
+    for (var c = 0; c < coverImgs.length; c++) {
+      (function (img) {
+        img.addEventListener('error', function () {
+          img.hidden = true;
+          var fb = img.parentNode && img.parentNode.querySelector('.work-cover__fallback');
+          if (fb) fb.hidden = false;
+        });
+      })(coverImgs[c]);
+    }
     var imgs = mainEl.querySelectorAll('img[data-portrait-fallback="true"]');
     for (var i = 0; i < imgs.length; i++) {
       (function (img) {
@@ -1092,14 +1076,19 @@
     }
     if (action === 'download-pdf') {
       var dWid = actionEl.getAttribute('data-work-id');
-      var slot = actionEl.getAttribute('data-slot') || 'arabic';
       var w = Catalog.getWorkById(dWid);
       if (!w) return;
-      var info = PDF.resolveDownloadInfo(w, slot);
-      if (PDF.triggerDownload(info)) {
-        showToast('جارٍ تحضير ملف PDF للتحميل...', 'success');
+      if (PDF.startDownload(w)) {
+        actionEl.classList.add('is-started');
+        var label = actionEl.querySelector('span');
+        if (label) label.textContent = 'بدأ التحميل';
+        showToast('بدأ تحميل PDF', 'success');
+        window.setTimeout(function () {
+          actionEl.classList.remove('is-started');
+          if (label) label.textContent = 'حمّل PDF';
+        }, 3500);
       } else {
-        showToast('الملف غير متاح للتحميل بعد', 'warning');
+        showToast('نسخة PDF غير متاحة للتحميل حاليًا', 'warning');
       }
       return;
     }
@@ -1302,7 +1291,7 @@
             return '<a class="search-dropdown__item" href="#/work/' + encodeURIComponent(w.id) + '" data-action="close-overlay">' +
               Icons.bookOpen({ size: 16 }) +
               '<div class="search-dropdown__main"><div class="search-dropdown__title">' + esc(w.titleAr) + '</div>' +
-              '<div class="search-dropdown__meta">' + esc(au ? au.nameAr : '') + (gm ? ' · ' + esc(gm.titleAr) : '') + (w.sectionId === 'world' ? ' · روابط كاملة' : ' · روابط كاملة') + '</div></div></a>';
+              '<div class="search-dropdown__meta">' + esc(au ? au.nameAr : '') + (gm ? ' · ' + esc(gm.titleAr) : '') + ' · PDF' + '</div></div></a>';
           }).join('');
         }
         out += '<div class="search-dropdown__footer"><a class="btn btn--primary btn--sm" href="#/search?q=' + encodeURIComponent(val) + '" data-action="close-overlay">عرض كل النتائج (' + (found.authorsTotal + found.worksTotal) + ')</a></div>';

@@ -151,8 +151,13 @@
 
     if (hasImg) {
       return (
-        '<div class="' + classes + '" data-branch="' + esc(work.genreId) + '" data-division="' + esc(work.sectionId) + '">' +
-          '<img class="work-cover__img" src="' + esc(work.coverSrc) + '" alt="غلاف ' + esc(work.titleAr) + '" loading="lazy" decoding="async" />' +
+        '<div class="' + classes + ' work-cover--actual" data-branch="' + esc(work.genreId) + '" data-division="' + esc(work.sectionId) + '">' +
+          '<img class="work-cover__img" src="' + esc(work.coverSrc) + '" alt="غلاف ' + esc(work.titleAr) + '" loading="lazy" decoding="async" data-cover-fallback="true" />' +
+          '<div class="work-cover__fallback" hidden>' +
+            '<div class="work-cover__kicker">' + esc(genreMeta ? genreMeta.titleAr : '') + '</div>' +
+            '<div class="work-cover__center"><div class="work-cover__title">' + esc(work.titleAr) + '</div><div class="work-cover__ornament">✦</div></div>' +
+            '<div class="work-cover__author">' + esc(author ? author.nameAr : '') + '</div>' +
+          '</div>' +
         '</div>'
       );
     }
@@ -180,7 +185,7 @@
     var isSaved = Storage.isWorkSaved(work.id);
 
     var footerBadges = isWorld
-      ? '<span class="badge badge--world">' + Icons.globe({ size: 12 }) + ' روابط كاملة</span>'
+      ? '<span class="badge badge--world">' + Icons.download({ size: 12 }) + ' PDF</span>'
       : '<span class="badge badge--arabic">' + Icons.fileText({ size: 12 }) + ' PDF</span>';
 
     return (
@@ -216,24 +221,27 @@
     );
   }
 
-  function renderExternalLinksSection(work) {
-    var links = Array.isArray(work.externalLinks) ? work.externalLinks : [];
-    var body = links.length
-      ? '<div class="external-links">' + links.map(function (l) {
-          var kindLabel = l.languageKind === 'original' ? 'العمل بلغته الأصلية' : (work.sectionId === 'world' ? 'الترجمة العربية' : 'النسخة العربية');
-          return '<a class="external-link-card" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="external-link-card__source">' + esc(l.source) + '</span>' +
-            '<span class="external-link-card__kind">' + esc(kindLabel) + ' — العمل الكامل على الويب ↗</span>' +
-            (l.label ? '<span class="external-link-card__label">' + esc(l.label) + '</span>' : '') +
-          '</a>';
-        }).join('') + '</div>'
-      : '<p class="edition-panel__hint">لم يُعثر بعد على رابط مباشر موثوق لنسخة كاملة من هذا العمل على الويب.</p>';
-    return '<section class="edition-section" aria-labelledby="external-links-title">' +
-      '<div class="edition-section__header"><h2 id="external-links-title" class="edition-section__title">' + Icons.globe({ size: 18 }) + ' العمل الكامل على الويب</h2></div>' +
-      '<p class="edition-panel__hint">روابط خارجية لمصادر العمل الكامل؛ المكتبة تجمع الروابط فقط ولا تستضيف ملفات PDF.</p>' + body + '</section>';
+  function renderPdfDownloadButton(work, extraClass) {
+    var d = work.pdfDownload || null;
+    if (!d || !d.pdfUrl) {
+      return '<button type="button" class="pdf-download-btn is-unavailable ' + esc(extraClass || '') + '" disabled aria-disabled="true">' +
+        Icons.download({ size: 24 }) + '<span>حمّل PDF</span></button>' +
+        '<p class="pdf-download-note">نسخة PDF غير متاحة للتحميل حاليًا</p>';
+    }
+    var kindLabel = d.languageKind === 'original' ? 'النص الأصلي' : (d.languageKind === 'english' ? 'ترجمة إنجليزية' : (work.sectionId === 'world' ? 'الترجمة العربية' : 'النسخة العربية'));
+    return '<button type="button" class="pdf-download-btn ' + esc(extraClass || '') + '" data-action="download-pdf" data-work-id="' + esc(work.id) + '" aria-label="حمّل PDF: ' + esc(work.titleAr) + '">' +
+      Icons.download({ size: 26 }) + '<span>حمّل PDF</span></button>' +
+      '<p class="pdf-download-note">' + esc(kindLabel) + (d.sizeLabel ? ' · ' + esc(d.sizeLabel) : '') + '</p>';
   }
 
-  function renderPdfDownloadSection(work) { return renderExternalLinksSection(work); }
+  function renderPdfDownloadSection(work) {
+    var d = work.pdfDownload || {};
+    return '<section class="edition-section pdf-download-section" aria-labelledby="pdf-download-title">' +
+      '<h2 id="pdf-download-title" class="edition-section__title">' + Icons.download({ size: 20 }) + ' العمل الكامل</h2>' +
+      renderPdfDownloadButton(work) +
+      (d.publisher ? '<p class="publisher-line"><span>الناشر:</span> ' + esc(d.publisher) + '</p>' : '') +
+      '</section>';
+  }
 
   function renderHeader(currentRoute) {
     var savedCount = Storage.getSavedWorkIds().length;
@@ -268,7 +276,7 @@
             Icons.bookmark({ size: 18 }) +
             (savedCount ? '<span class="nav-badge-count">' + savedCount + '</span>' : '') +
           '</a>' +
-          '<button type="button" class="icon-btn" data-action="open-guide-modal" aria-label="دليل روابط الأعمال الكاملة" title="دليل روابط الأعمال الكاملة">' +
+          '<button type="button" class="icon-btn" data-action="open-guide-modal" aria-label="دليل الأعمال" title="دليل الأعمال">' +
             Icons.info({ size: 18 }) +
           '</button>' +
           '<button type="button" class="icon-btn" data-action="toggle-theme" aria-label="' + (theme === 'dark' ? 'التبديل للوضع النهاري' : 'التبديل لوضع القراءة الليلي') + '" title="' + (theme === 'dark' ? 'الوضع النهاري' : 'وضع القراءة الليلي') + '">' +
@@ -317,17 +325,17 @@
               '</ul>' +
             '</div>' +
             '<div>' +
-              '<h3 class="footer-heading">روابط المكتبة</h3>' +
+              '<h3 class="footer-heading">أقسام المكتبة</h3>' +
               '<ul class="footer-links">' +
                 '<li><a href="#/search">البحث المتقدم</a></li>' +
-                '<li><a href="#/guide">دليل روابط الأعمال الكاملة</a></li>' +
-                '<li><button type="button" class="btn btn--ghost btn--sm" style="padding:0;" data-action="open-guide-modal">عرض روابط الأعمال</button></li>' +
+                '<li><a href="#/guide">دليل الأعمال</a></li>' +
+                '<li><button type="button" class="btn btn--ghost btn--sm" style="padding:0;" data-action="open-guide-modal">عن التحميل</button></li>' +
               '</ul>' +
             '</div>' +
           '</div>' +
           '<div class="footer-bottom">' +
             '<span>© المكتبة الأدبية — جميع الأدباء مرتّبون افتراضياً حسب الأكثر أهمية وتأثيراً</span>' +
-            '<span>المكتبة تجمع روابط الأعمال الكاملة من مصادرها على الويب ولا تستضيف ملفات PDF</span>' +
+            '<span>حمّل العمل الكامل بصيغة PDF من صفحة كل عمل</span>' +
           '</div>' +
         '</div>' +
       '</footer>'
@@ -368,7 +376,7 @@
             Icons.bookOpen({ size: 16 }) +
             '<div class="search-dropdown__main">' +
               '<div class="search-dropdown__title">' + esc(w.titleAr) + '</div>' +
-              '<div class="search-dropdown__meta">' + esc(auth ? auth.nameAr : '') + (g ? ' · ' + esc(g.titleAr) : '') + (w.sectionId === 'world' ? ' · روابط كاملة' : ' · روابط كاملة') + '</div>' +
+              '<div class="search-dropdown__meta">' + esc(auth ? auth.nameAr : '') + (g ? ' · ' + esc(g.titleAr) : '') + ' · PDF' + '</div>' +
             '</div>' +
           '</a>'
         );
@@ -414,8 +422,8 @@
 
   function renderGuideModal() {
     return '<div class="modal-backdrop" data-action="close-overlay"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">' +
-      '<div class="modal-header"><h2 id="guide-modal-title" class="modal-title">روابط الأعمال الكاملة</h2><button type="button" class="icon-btn" data-action="close-overlay" aria-label="إغلاق">' + Icons.x({ size: 18 }) + '</button></div>' +
-      '<div class="modal-body"><p class="prose">هذه المكتبة تجمع روابط الأعمال الكاملة من مصادرها على الويب في مكان واحد، ولا تستضيف أي ملفات PDF. افتح صفحة أي عمل واضغط رابط المصدر لقراءة العمل الكامل هناك.</p></div></div></div>';
+      '<div class="modal-header"><h2 id="guide-modal-title" class="modal-title">تحميل الأعمال</h2><button type="button" class="icon-btn" data-action="close-overlay" aria-label="إغلاق">' + Icons.x({ size: 18 }) + '</button></div>' +
+      '<div class="modal-body"><p class="prose">افتح صفحة أي عمل واضغط زر «حمّل PDF»، وسيبدأ تحميل العمل الكامل مباشرة وأنت في المكتبة.</p></div></div></div>';
   }
 
   function renderDrawer(currentRoute) {
@@ -434,7 +442,7 @@
             '<a class="drawer-nav-link' + (currentRoute.name === 'section' && currentRoute.sectionId === 'world' ? ' is-active' : '') + '" href="#/section/world" data-action="close-overlay"><span class="drawer-nav-link__inner">' + Icons.globe({ size: 18 }) + ' الأدب العالمي</span></a>' +
             '<a class="drawer-nav-link' + (currentRoute.name === 'saved' ? ' is-active' : '') + '" href="#/saved" data-action="close-overlay"><span class="drawer-nav-link__inner">' + Icons.bookmark({ size: 18 }) + ' المحفوظات' + (savedCount ? ' (' + savedCount + ')' : '') + '</span></a>' +
             '<a class="drawer-nav-link' + (currentRoute.name === 'search' ? ' is-active' : '') + '" href="#/search" data-action="close-overlay"><span class="drawer-nav-link__inner">' + Icons.search({ size: 18 }) + ' البحث المتقدم</span></a>' +
-            '<a class="drawer-nav-link' + (currentRoute.name === 'guide' ? ' is-active' : '') + '" href="#/guide" data-action="close-overlay"><span class="drawer-nav-link__inner">' + Icons.folder({ size: 18 }) + ' دليل روابط الأعمال</span></a>' +
+            '<a class="drawer-nav-link' + (currentRoute.name === 'guide' ? ' is-active' : '') + '" href="#/guide" data-action="close-overlay"><span class="drawer-nav-link__inner">' + Icons.folder({ size: 18 }) + ' دليل الأعمال</span></a>' +
             '<div class="drawer-section-title">الفروع الأدبية</div>' +
             genres.map(function (g) {
               return '<a class="drawer-nav-link" href="#/search?genre=' + encodeURIComponent(g.id) + '" data-action="close-overlay"><span class="drawer-nav-link__inner">' + Icons.branchIcon(g.id, { size: 16 }) + ' ' + esc(g.titleAr) + '</span></a>';
@@ -473,6 +481,7 @@
     renderWorkCover: renderWorkCover,
     renderWorkCard: renderWorkCard,
     renderPdfDownloadSection: renderPdfDownloadSection,
+    renderPdfDownloadButton: renderPdfDownloadButton,
     renderHeader: renderHeader,
     renderFooter: renderFooter,
     renderSearchDropdown: renderSearchDropdown,
