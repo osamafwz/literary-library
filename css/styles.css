@@ -3550,3 +3550,5 @@ html,body{overflow-x:clip}
 .hero-layout>*{min-width:0}.hero__content{min-width:0}.hero-search,.hero-search__box{max-width:100%}
 @media(max-width:640px){.hero__content{padding-inline:0}.hero__title{font-size:clamp(2.15rem,11vw,3rem)}.hero-search__input{font-size:.92rem}.hero-stats{display:grid;grid-template-columns:1fr 1fr}.hero-stat{min-width:0}}
 .site-header{background:var(--bg-canvas)}
+.header-actions{gap:.5rem}.header-search-trigger{min-height:2.75rem;border-color:var(--border-subtle);background:var(--bg-surface)}
+@media(max-width:767px){.theme-toggle-btn{display:none}.header-search-trigger{width:2.75rem;height:2.75rem;padding:0;justify-content:center;border-radius:50%}.mobile-menu-btn{width:2.75rem;height:2.75rem;border-radius:50%}.header-inner{gap:.5rem}}
