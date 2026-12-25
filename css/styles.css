@@ -3513,6 +3513,7 @@ ul, ol {
   .hero{margin:.75rem;border-radius:1.5rem}
   .brand-title{font-size:1.35rem}
   .icon-logo-mark{width:44px;height:44px}
+  .icon-logo-mark.logo-footer{width:64px;height:64px}
   .hero-stat{min-width:calc(50% - .5rem)}
 }
 .pdf-download-btn{background:var(--brand-primary);color:var(--bg-surface);box-shadow:0 12px 28px rgba(36,38,45,.24)}
