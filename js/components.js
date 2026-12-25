@@ -1,5 +1,5 @@
 /* ==========================================================================
-   المكتبة الأدبية — المكوّنات القابلة لإعادة الاستخدام
+   سور الأزبكية — المكوّنات القابلة لإعادة الاستخدام
    Classic browser global: window.LibraryComponents
    ========================================================================== */
 (function (window) {
@@ -253,11 +253,11 @@
 
     return (
       '<div class="container header-inner">' +
-        '<a class="brand-link" href="#/" aria-label="المكتبة الأدبية — الرئيسية">' +
-          Icons.logoMark({ size: 34 }) +
+        '<a class="brand-link" href="#/" aria-label="سور الأزبكية — الرئيسية">' +
+          Icons.logoMark({ size: 52 }) +
           '<span class="brand-text">' +
-            '<span class="brand-title">المكتبة الأدبية</span>' +
-            '<span class="brand-subtitle">خزانة الأدب العربي والعالمي</span>' +
+            '<span class="brand-title">سور الأزبكية</span>' +
+            '<span class="brand-subtitle">الثقافة للجميع</span>' +
           '</span>' +
         '</a>' +
         '<nav class="header-nav" aria-label="التنقل الرئيسي">' +
@@ -299,13 +299,13 @@
           '<div class="footer-grid">' +
             '<div>' +
               '<a class="brand-link" href="#/">' +
-                Icons.logoMark({ size: 32 }) +
+                Icons.logoMark({ size: 52 }) +
                 '<span class="brand-text">' +
-                  '<span class="brand-title">المكتبة الأدبية</span>' +
-                  '<span class="brand-subtitle">خزانة الأدب العربي والعالمي</span>' +
+                  '<span class="brand-title">سور الأزبكية</span>' +
+                  '<span class="brand-subtitle">الثقافة للجميع</span>' +
                 '</span>' +
               '</a>' +
-              '<p class="footer-brand__desc">أرشيف أدبي رقمي يجمع عيون الأدب المصري والعربي إلى جانب روائع الأدب والفكر العالمي بنسختي الترجمة العربية والعمل الأصلي.</p>' +
+              '<p class="footer-brand__desc">الثقافة للجميع: أعمال كاملة من الأدب العربي والعالمي للبحث والتحميل المباشر.</p>' +
             '</div>' +
             '<div>' +
               '<h3 class="footer-heading">الأقسام الرئيسية</h3>' +
@@ -325,7 +325,7 @@
               '</ul>' +
             '</div>' +
             '<div>' +
-              '<h3 class="footer-heading">أقسام المكتبة</h3>' +
+              '<h3 class="footer-heading">أقسام السور</h3>' +
               '<ul class="footer-links">' +
                 '<li><a href="#/search">البحث المتقدم</a></li>' +
                 '<li><a href="#/guide">دليل الأعمال</a></li>' +
@@ -334,7 +334,7 @@
             '</div>' +
           '</div>' +
           '<div class="footer-bottom">' +
-            '<span>© المكتبة الأدبية — جميع الأدباء مرتّبون افتراضياً حسب الأكثر أهمية وتأثيراً</span>' +
+            '<span>© سور الأزبكية — الثقافة للجميع — جميع الأدباء مرتّبون افتراضياً حسب الأكثر أهمية وتأثيراً</span>' +
             '<span>حمّل العمل الكامل بصيغة PDF من صفحة كل عمل</span>' +
           '</div>' +
         '</div>' +
@@ -391,7 +391,7 @@
   function renderSearchModal() {
     var recent = Storage.getRecentSearches();
     return (
-      '<div class="modal-backdrop" data-action="close-overlay" role="dialog" aria-modal="true" aria-label="البحث في المكتبة الأدبية">' +
+      '<div class="modal-backdrop" data-action="close-overlay" role="dialog" aria-modal="true" aria-label="البحث في سور الأزبكية">' +
         '<div class="modal-dialog">' +
           '<div class="search-modal-input-row">' +
             Icons.search({ size: 20 }) +
@@ -423,7 +423,7 @@
   function renderGuideModal() {
     return '<div class="modal-backdrop" data-action="close-overlay"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">' +
       '<div class="modal-header"><h2 id="guide-modal-title" class="modal-title">تحميل الأعمال</h2><button type="button" class="icon-btn" data-action="close-overlay" aria-label="إغلاق">' + Icons.x({ size: 18 }) + '</button></div>' +
-      '<div class="modal-body"><p class="prose">افتح صفحة أي عمل واضغط زر «حمّل PDF»، وسيبدأ تحميل العمل الكامل مباشرة وأنت في المكتبة.</p></div></div></div>';
+      '<div class="modal-body"><p class="prose">افتح صفحة أي عمل واضغط زر «حمّل PDF»، وسيبدأ تحميل العمل الكامل مباشرة وأنت في السور.</p></div></div></div>';
   }
 
   function renderDrawer(currentRoute) {
@@ -433,7 +433,7 @@
       '<div class="drawer-backdrop" data-action="close-overlay" role="dialog" aria-modal="true" aria-label="القائمة الرئيسية">' +
         '<div class="drawer-panel">' +
           '<div class="drawer-header">' +
-            '<span class="brand-title">المكتبة الأدبية</span>' +
+            '<span class="brand-title">سور الأزبكية</span>' +
             '<button type="button" class="icon-btn" data-action="close-overlay" aria-label="إغلاق القائمة">' + Icons.close({ size: 20 }) + '</button>' +
           '</div>' +
           '<nav class="drawer-nav">' +

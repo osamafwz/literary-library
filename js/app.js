@@ -1,5 +1,5 @@
 /* ==========================================================================
-   المكتبة الأدبية — التطبيق الرئيسي وتوجيه الصفحات والتفاعلات
+   سور الأزبكية — التطبيق الرئيسي وتوجيه الصفحات والتفاعلات
    Classic browser global: window.LibraryApp
    ========================================================================== */
 (function (window, document) {
@@ -129,7 +129,7 @@
   }
 
   function updateDocumentTitle(title) {
-    document.title = title ? title + ' — المكتبة الأدبية' : 'المكتبة الأدبية — خزانة الأدب العربي والعالمي';
+    document.title = title ? title + ' — سور الأزبكية' : 'سور الأزبكية — الثقافة للجميع';
   }
 
   // =========================================================================
@@ -174,15 +174,15 @@
           '<img class="hero__img" src="assets/images/hero-library.jpg" alt="" />' +
           '<div class="hero__scrim"></div>' +
         '</div>' +
-        '<div class="container hero__inner">' +
+        '<div class="container hero__inner hero-layout">' +
           '<div class="hero__content">' +
-            '<div class="hero__eyebrow">خزانة الأدب والفكر الإنساني</div>' +
-            '<h1 class="hero__title">رحاب الكلمة الخالدة، من عيون الأدب العربي والعالمي</h1>' +
-            '<p class="hero__lead">تصفّح أعلام الأدب المصري والعربي وروائع الأدب العالمي عبر خمسة فروع كبرى، مرتّبين حسب الأكثر أهمية وتأثيراً، مع تحميل العمل الكامل بصيغة PDF.</p>' +
+            '<div class="hero__eyebrow">الثقافة للجميع</div>' +
+            '<h1 class="hero__title">الأدب العربي والعالمي في مكان واحد</h1>' +
+            '<p class="hero__lead">ابحث عن العمل أو المؤلف، وافتح صفحة الكتاب، وحمّل النسخة الكاملة PDF بضغطة واحدة دون مغادرة السور.</p>' +
             '<form class="hero-search" data-action="hero-search-form" autocomplete="off">' +
               '<div class="hero-search__box">' +
                 '<span class="hero-search__icon">' + Icons.search({ size: 20 }) + '</span>' +
-                '<input id="hero-search-input" class="hero-search__input" type="search" placeholder="ابحث عن أديب، رواية، مسرحية، ديوان أو كتاب فكري..." aria-label="البحث في المكتبة الأدبية" />' +
+                '<input id="hero-search-input" class="hero-search__input" type="search" placeholder="ابحث عن أديب، رواية، مسرحية، ديوان أو كتاب فكري..." aria-label="البحث في سور الأزبكية" />' +
                 '<button type="submit" class="hero-search__submit">بحث</button>' +
               '</div>' +
               '<div id="hero-search-dropdown"></div>' +
@@ -200,13 +200,21 @@
               '<div class="hero-stat"><span class="hero-stat__value">PDF</span><span class="hero-stat__label">العمل الكامل للتحميل</span></div>' +
             '</div>' +
           '</div>' +
+          '<div class="hero-cover-fan" aria-label="أغلفة مختارة من سور الأزبكية">' +
+            '<a class="hero-fan-book hero-fan-book--1" href="#/work/al-shawqiyyat"><img src="assets/covers/al-shawqiyyat.jpg" alt="غلاف الشوقيات" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--2" href="#/work/al-ayyam"><img src="assets/covers/al-ayyam.jpg" alt="غلاف الأيام" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--3" href="#/work/bayn-al-qasrayn"><img src="assets/covers/bayn-al-qasrayn.jpg" alt="غلاف بين القصرين" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--4" href="#/work/muqaddimat-ibn-khaldun"><img src="assets/covers/muqaddimat-ibn-khaldun.jpg" alt="غلاف المقدمة" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--5" href="#/work/mawsim-al-hijra-ila-al-shamal"><img src="assets/covers/mawsim-al-hijra-ila-al-shamal.jpg" alt="غلاف موسم الهجرة إلى الشمال" /></a>' +
+            '<div class="hero-fan-badge"><strong>' + stats.totalWorks + '</strong><span>عملًا للتحميل المباشر</span></div>' +
+          '</div>' +
         '</div>' +
       '</section>' +
 
       '<section class="home-section">' +
         '<div class="container">' +
           '<div class="section-header">' +
-            '<div class="section-header__kicker">أقسام المكتبة</div>' +
+            '<div class="section-header__kicker">أقسام السور</div>' +
             '<h2 class="section-header__title">بوابتان إلى التراث الأدبي الإنساني</h2>' +
             '<div class="ornament-rule"><span class="ornament-diamond"></span></div>' +
             '<p class="section-header__desc">اختر القسم لتصفّح صور الأدباء مرتّبين حسب الأكثر أهمية وتأثيراً، ثم ادخل صفحة كل أديب لتصفّح أعماله الكاملة.</p>' +
@@ -250,7 +258,7 @@
         '<div class="container">' +
           '<div class="section-header">' +
             '<div class="section-header__kicker">الفروع الأدبية الخمسة</div>' +
-            '<h2 class="section-header__title">استكشف المكتبة حسب الفرع الأدبي</h2>' +
+            '<h2 class="section-header__title">استكشف السور حسب الفرع الأدبي</h2>' +
             '<div class="ornament-rule"><span class="ornament-diamond"></span></div>' +
           '</div>' +
           '<div class="branch-strip">' +
@@ -274,7 +282,7 @@
         '<div class="container">' +
           '<div class="section-header">' +
             '<div class="section-header__kicker">مختارات بارزة</div>' +
-            '<h2 class="section-header__title">الأكثر أهمية وتأثيراً في المكتبة</h2>' +
+            '<h2 class="section-header__title">الأكثر أهمية وتأثيراً في السور</h2>' +
             '<div class="ornament-rule"><span class="ornament-diamond"></span></div>' +
           '</div>' +
           '<div class="authors-grid">' +
@@ -546,6 +554,18 @@
             '<div class="author-hero__portrait-col">' +
               UI.renderAuthorPortrait(author, { large: true }) +
             '</div>' +
+            '<div class="author-hero__info-col">' +
+              '<h1 class="author-hero__name">' + esc(author.nameAr) + '</h1>' +
+              (author.nameLatin ? '<div class="author-hero__latin" dir="ltr">' + esc(author.nameLatin) + '</div>' : '') +
+              '<div class="author-meta-bar">' +
+                (author.lifespanLabel ? '<span>' + esc(author.lifespanLabel) + '</span>' : '') +
+                (author.countryAr ? '<span>' + esc(author.countryAr) + '</span>' : '') +
+                (era ? '<span>' + esc(era.titleAr || era.labelAr || '') + '</span>' : '') +
+                (lang ? '<span>' + esc(lang.labelAr || '') + '</span>' : '') +
+                '<span>' + allAuthorWorks.length + ' عمل</span>' +
+              '</div>' +
+              (author.shortBioAr ? '<p class="author-hero__bio">' + esc(author.shortBioAr) + '</p>' : '') +
+              (author.bioAr ? author.bioAr.split('\n\n').map(function (para) { return '<p class="author-hero__bio">' + esc(para) + '</p>'; }).join('') : '') +
               awardsHtml +
               '<div class="author-actions">' +
                 '<button type="button" class="btn ' + (isSavedAuthor ? 'btn--primary is-saved' : 'btn--secondary') + '" data-action="toggle-save-author" data-author-id="' + esc(author.id) + '">' +
@@ -563,7 +583,7 @@
         '<div class="container">' +
           quoteHtml +
           '<div class="section-header" style="text-align:start;margin-bottom:var(--space-6);">' +
-            '<div class="section-header__kicker">الأعمال الكاملة في المكتبة</div>' +
+            '<div class="section-header__kicker">الأعمال الكاملة في السور</div>' +
             '<h2 class="section-header__title">أعمال ' + esc(author.nameAr) + ' (' + visibleWorks.length + ')</h2>' +
             (author.sectionId === 'world'
               ? '<p class="section-header__desc" style="margin:6px 0 0;">اختر أي عمل للدخول إلى صفحته وتحميله بصيغة PDF.</p>'
@@ -707,8 +727,8 @@
     return (
       '<section class="section-masthead">' +
         '<div class="container section-masthead__inner">' +
-          UI.renderBreadcrumbs([{ label: 'الرئيسية', href: '#/' }, { label: genreTitle ? 'فرع ' + genreTitle : 'البحث في المكتبة' }]) +
-          '<h1 class="section-masthead__title">' + (genreTitle ? 'استكشاف فرع: ' + esc(genreTitle) : 'البحث الشامل في المكتبة') + '</h1>' +
+          UI.renderBreadcrumbs([{ label: 'الرئيسية', href: '#/' }, { label: genreTitle ? 'فرع ' + genreTitle : 'البحث في السور' }]) +
+          '<h1 class="section-masthead__title">' + (genreTitle ? 'استكشاف فرع: ' + esc(genreTitle) : 'البحث الشامل في السور') + '</h1>' +
           '<p class="section-masthead__desc">ابحث عبر الأدب العربي والأدب العالمي بالعربية أو بعنوان العمل الأصلي (مع تجاهل التشكيل والهمزات تلقائياً).</p>' +
         '</div>' +
       '</section>' +
@@ -888,10 +908,10 @@
           '<div class="empty-state">' +
             '<span class="empty-state__icon">' + Icons.bookOpen({ size: 30 }) + '</span>' +
             '<h1 class="empty-state__title">الصفحة المطلوبة غير موجودة</h1>' +
-            '<p class="empty-state__desc">ربما تغيّر الرابط أو لم يُدرج هذا العمل بعد في المكتبة.</p>' +
+            '<p class="empty-state__desc">ربما تغيّر الرابط أو لم يُدرج هذا العمل بعد في السور.</p>' +
             '<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">' +
               '<a class="btn btn--primary" href="#/">العودة للرئيسية</a>' +
-              '<a class="btn btn--secondary" href="#/search">البحث في المكتبة</a>' +
+              '<a class="btn btn--secondary" href="#/search">البحث في السور</a>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -1225,7 +1245,7 @@
       openOverlay(
         'confirm',
         UI.renderConfirmModal(
-          'مسح المكتبة المحفوظة',
+          'مسح المحفوظات',
           'هل أنت متأكد من مسح جميع الأعمال المحفوظة والأدباء المفضّلين وملاحظاتك الشخصية من هذا المتصفح؟',
           'data-action="execute-clear-saved"'
         )
