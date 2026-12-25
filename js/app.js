@@ -29,6 +29,11 @@
   var authorGenreFilter = {};
   var savedFilter = { sectionId: 'all', genreId: 'all' };
   var guideFilter = { sectionId: 'all', status: 'all', query: '' };
+  var listLimits = { section: 60, searchAuthors: 48, searchWorks: 48, guide: 100, authorWorks: 48 };
+  function moreButton(kind, shown, total) {
+    if (shown >= total) return '';
+    return '<div style="text-align:center;margin-top:var(--space-8);"><button type="button" class="btn btn--secondary" data-action="show-more" data-kind="' + kind + '">عرض المزيد (' + shown + ' من ' + total + ')</button></div>';
+  }
   var currentRoute = { name: 'home' };
   var activeOverlay = null;
   var lastFocusedEl = null;
@@ -364,7 +369,7 @@
     };
 
     var gridHtml = filteredAuthors.length
-      ? '<div class="authors-grid">' + filteredAuthors.map(function (a) {
+      ? '<div class="authors-grid">' + filteredAuthors.slice(0, listLimits.section).map(function (a) {
           return UI.renderAuthorCard(a, { showRank: state.sortBy === 'importance' });
         }).join('') + '</div>'
       : '<div class="empty-state">' +
@@ -475,7 +480,7 @@
             '<span>عرض <strong>' + filteredAuthors.length + '</strong> ' + (filteredAuthors.length === 1 ? 'أديب' : (filteredAuthors.length === 2 ? 'أديبان' : (filteredAuthors.length <= 10 ? 'أدباء' : 'أديباً'))) + '</span>' +
             '<span style="font-size:0.84rem;">اضغط على صورة الأديب لعرض جميع أعماله</span>' +
           '</div>' +
-          gridHtml +
+          gridHtml + moreButton('section', Math.min(listLimits.section, filteredAuthors.length), filteredAuthors.length) +
         '</div>' +
       '</section>'
     );
@@ -566,7 +571,7 @@
           '</div>' +
           genreFilterHtml +
           (visibleWorks.length
-            ? '<div class="works-grid">' + visibleWorks.map(function (w) { return UI.renderWorkCard(w); }).join('') + '</div>'
+            ? '<div class="works-grid">' + visibleWorks.slice(0, listLimits.authorWorks).map(function (w) { return UI.renderWorkCard(w); }).join('') + '</div>' + moreButton('authorWorks', Math.min(listLimits.authorWorks, visibleWorks.length), visibleWorks.length)
             : '<div class="empty-state"><h3 class="empty-state__title">لا توجد أعمال مسجّلة في هذا الفرع</h3><button type="button" class="btn btn--secondary" data-action="filter-author-genre" data-author-id="' + esc(author.id) + '" data-genre="all">عرض جميع الأعمال</button></div>') +
         '</div>' +
       '</section>'
@@ -751,13 +756,13 @@
             : ((tab === 'all' || tab === 'authors') && authors.length
                 ? '<div style="margin-bottom:var(--space-10);">' +
                     '<h2 style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:var(--space-4);">الأدباء (' + authors.length + ')</h2>' +
-                    '<div class="authors-grid">' + authors.map(function (a) { return UI.renderAuthorCard(a, { showSection: true, showRank: true }); }).join('') + '</div>' +
+                     '<div class="authors-grid">' + authors.slice(0, listLimits.searchAuthors).map(function (a) { return UI.renderAuthorCard(a, { showSection: true, showRank: true }); }).join('') + '</div>' + moreButton('searchAuthors', Math.min(listLimits.searchAuthors, authors.length), authors.length) +
                   '</div>'
                 : '') +
               ((tab === 'all' || tab === 'works') && works.length
                 ? '<div>' +
                     '<h2 style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:var(--space-4);">الأعمال الأدبية (' + works.length + ')</h2>' +
-                    '<div class="works-grid">' + works.map(function (w) { return UI.renderWorkCard(w); }).join('') + '</div>' +
+                     '<div class="works-grid">' + works.slice(0, listLimits.searchWorks).map(function (w) { return UI.renderWorkCard(w); }).join('') + '</div>' + moreButton('searchWorks', Math.min(listLimits.searchWorks, works.length), works.length) +
                   '</div>'
                 : '')) +
         '</div>' +
@@ -870,9 +875,9 @@
       '<div class="filter-field"><label class="filter-field__label" for="guide-filter-section">القسم</label><select id="guide-filter-section" class="select"><option value="all"' + (guideFilter.sectionId === 'all' ? ' selected' : '') + '>القسمين</option><option value="arabic"' + (guideFilter.sectionId === 'arabic' ? ' selected' : '') + '>الأدب العربي</option><option value="world"' + (guideFilter.sectionId === 'world' ? ' selected' : '') + '>الأدب العالمي</option></select></div>' +
       '<div class="filter-field"><label class="filter-field__label" for="guide-filter-status">الحالة</label><select id="guide-filter-status" class="select"><option value="all"' + (guideFilter.status === 'all' ? ' selected' : '') + '>الكل</option><option value="ready"' + (guideFilter.status === 'ready' ? ' selected' : '') + '>متاح للتحميل</option><option value="pending"' + (guideFilter.status === 'pending' ? ' selected' : '') + '>غير متاح</option></select></div>' +
       '</div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>العمل</th><th>المؤلف</th><th>الناشر</th><th>التحميل</th></tr></thead><tbody>' +
-      filtered.map(function (r) {
+      filtered.slice(0, listLimits.guide).map(function (r) {
         return '<tr><td><a href="#/work/' + encodeURIComponent(r.work.id) + '">' + esc(r.work.titleAr) + '</a></td><td>' + esc(r.author ? r.author.nameAr : '') + '</td><td>' + esc(r.download && r.download.publisher ? r.download.publisher : '—') + '</td><td>' + UI.renderPdfDownloadButton(r.work, 'pdf-download-btn--small') + '</td></tr>';
-      }).join('') + '</tbody></table></div></div></section>';
+      }).join('') + '</tbody></table></div>' + moreButton('guide', Math.min(listLimits.guide, filtered.length), filtered.length) + '</div></section>';
   }
 
   function renderNotFoundPage() {
@@ -1057,6 +1062,11 @@
         input.dispatchEvent(new Event('input', { bubbles: true }));
         input.focus();
       }
+      return;
+    }
+    if (action === 'show-more') {
+      var kind = actionEl.getAttribute('data-kind');
+      if (kind && listLimits[kind]) { listLimits[kind] += (kind === 'guide' ? 200 : 48); renderCurrentRoute(false); }
       return;
     }
     if (action === 'toggle-save-work') {
