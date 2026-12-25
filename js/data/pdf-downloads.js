@@ -114,7 +114,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "al-bayan-wal-tabyin": {
     "pdfUrl": "https://archive.org/download/AAlexandrina-145959/145959%20-%20%D9%83%D8%AA%D8%A7%D8%A8%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D8%AA%D8%A8%D9%8A%D9%8A%D9%86_text.pdf",
     "languageKind": "arabic",
-    "publisher": "المطبعة العلمية",
+    "publisher": "دار الكتب العلمية",
+    "coverSrc": "https://a5dr.com/wiki/wp-content/uploads/2020/01/3f35e23c-d83a-4c14-82a6-f8147291c70a.jpg",
     "sizeLabel": "15.6 MB"
   },
   "al-bukhala": {
@@ -181,6 +182,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "fi-hadrat-al-ghiyab": {
     "pdfUrl": "https://archive.org/download/20210716_20210716_2152/%D9%85%D8%AD%D9%85%D9%88%D8%AF%20%D8%AF%D8%B1%D9%88%D9%8A%D8%B4%20%D9%81%D9%8A%20%D8%AD%D8%B6%D8%B1%D8%A9%20%D8%A7%D9%84%D8%BA%D9%8A%D8%A7%D8%A8.pdf",
     "languageKind": "arabic",
+    "publisher": "الأهلية للنشر والتوزيع",
+    "coverSrc": "https://www.neelwafurat.com/images/lb/abookstore/covers/normal/259/259784.jpg",
     "sizeLabel": "1.7 MB"
   },
   "al-nabi": {
@@ -264,7 +267,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "sizeLabel": "5.7 MB"
   },
   "haflat-samar-5-huzayran": {
-    "publisher": "دار الآداب"
+    "publisher": "دار الآداب",
+    "coverSrc": "https://daraladab.net/static/uploads/adca57c0dd953b54d314cbe15c89980a.jpg"
   },
   "al-malik-huwa-al-malik": {
     "pdfUrl": "https://archive.org/download/elshandawily13820/%D8%A7%D9%84%D9%85%D9%84%D9%83%20%D9%87%D9%88%20%D8%A7%D9%84%D9%85%D9%84%D9%83%20-%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D9%86%D9%88%D8%B3.pdf",
@@ -281,7 +285,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "al-nas-fi-biladi": {
     "pdfUrl": "https://archive.org/download/2020250505/%D8%B5%D9%84%D8%A7%D8%AD%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%B5%D8%A8%D9%88%D8%B1%20%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%AF%20%D8%A7%D9%84%D8%A3%D9%88%D9%84.pdf",
     "languageKind": "arabic",
-    "publisher": "الهيئة المصرية العامة للكتاب",
+    "publisher": "دار الشروق",
+    "coverSrc": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1405090407i/13411053.jpg",
     "sizeLabel": "2.1 MB"
   },
   "masat-al-hallaj": {
@@ -379,7 +384,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "yawmiyyat-al-wahat": {
     "pdfUrl": "https://downloads.hindawi.org/books/94207318.pdf",
     "languageKind": "arabic",
-    "publisher": "مؤسسة هنداوي"
+    "publisher": "دار الثقافة الجديدة",
+    "coverSrc": "https://diwanegypt.com/wp-content/uploads/2025/09/9789772211999.jpg"
   },
   "al-safina": {
     "pdfUrl": "https://archive.org/download/elshandawily13126/%D8%A7%D9%84%D8%B3%D9%81%D9%8A%D9%86%D8%A9%20-%20%D8%AC%D8%A8%D8%B1%D8%A7%20%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%AC%D8%A8%D8%B1%D8%A7_text.pdf",
@@ -526,7 +532,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "diwan-abu-tammam": {
     "pdfUrl": "https://ar.wikisource.org/api/rest_v1/page/pdf/%D8%AF%D9%8A%D9%88%D8%A7%D9%86_%D8%A3%D8%A8%D9%8A_%D8%AA%D9%85%D8%A7%D9%85",
     "languageKind": "arabic",
-    "publisher": "Muḥammad Jamāl"
+    "publisher": "دار صادر",
+    "coverSrc": "https://cdn.salla.sa/qxKOd/812331d7-ae77-4c82-892d-c6ba610070f5-1000x1000-PIBZUTNzQiPueBnWonmpYUM1k2Lkd4uHrDKuMstH.jpg"
   },
   "al-hamasa": {
     "pdfUrl": "https://archive.org/download/1-1955_202107/%D9%8A%20%D8%A7%D9%84%D9%85%D8%A8%D9%87%D8%AC%20%D9%81%D9%8A%20%D8%AA%D9%81%D8%B3%D9%8A%D8%B1%20%D8%A7%D8%B3%D9%85%D8%A7%D8%A1%20%D8%B4%D8%B9%D8%B1%D8%A7%D8%A1%20%D8%AF%D9%8A%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D8%B3%D8%A9%20-%20%D9%85%D8%B7%D8%A8%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%82%D9%8A%20-%201929_text.pdf",
