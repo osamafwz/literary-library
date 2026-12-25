@@ -205,27 +205,6 @@
             '<div class="hero__eyebrow">أي كتاب ببلاش</div>' +
             '<h1 class="hero__title">الأدب العربي والعالمي في مكان واحد</h1>' +
             '<p class="hero__lead">ابحث عن العمل أو المؤلف، وافتح صفحة الكتاب، وحمّل النسخة الكاملة PDF بضغطة واحدة دون مغادرة السور.</p>' +
-            '<form class="hero-search" data-action="hero-search-form" autocomplete="off">' +
-              '<div class="hero-search__box">' +
-                '<span class="hero-search__icon">' + Icons.search({ size: 20 }) + '</span>' +
-                '<input id="hero-search-input" class="hero-search__input" type="search" placeholder="ابحث عن أديب، رواية، مسرحية، ديوان أو كتاب فكري..." aria-label="البحث في سور الأزبكية" />' +
-                '<button type="submit" class="hero-search__submit">بحث</button>' +
-              '</div>' +
-              '<div id="hero-search-dropdown"></div>' +
-            '</form>' +
-            '<div class="hero-chips">' +
-              '<span class="hero-chips__label">الأكثر بحثاً:</span>' +
-              popularChips.map(function (c) {
-                return '<a class="hero-chip" href="#/search?q=' + encodeURIComponent(c) + '">' + esc(c) + '</a>';
-              }).join('') +
-            '</div>' +
-            '<div class="hero-stats">' +
-              '<div class="hero-stat"><span class="hero-stat__value">' + stats.totalAuthors + '</span><span class="hero-stat__label">أديباً ومفكراً</span></div>' +
-              '<div class="hero-stat"><span class="hero-stat__value">' + stats.totalWorks + '</span><span class="hero-stat__label">عملاً أدبياً</span></div>' +
-              '<div class="hero-stat"><span class="hero-stat__value">' + stats.totalGenres + '</span><span class="hero-stat__label">فروع رئيسية</span></div>' +
-              '<div class="hero-stat"><span class="hero-stat__value">PDF</span><span class="hero-stat__label">العمل الكامل للتحميل</span></div>' +
-            '</div>' +
-          '</div>' +
           '<div class="hero-marquee" aria-label="أغلفة مختارة من سور الأزبكية">' +
             '<div class="hero-marquee-track">' +
               '<a class="hero-marquee-book" href="#/work/h85847308"><img src="assets/fan/qasr-al-shawq.png" alt="غلاف قصر الشوق" loading="lazy" /></a>' +
@@ -260,6 +239,27 @@
               '<a class="hero-marquee-book" href="#/work/nineteen-eighty-four" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/157555492.jpg" alt="" loading="lazy" /></a>' +
             '</div>' +
             '<div class="hero-marquee-badge"><strong>' + stats.totalWorks + '</strong><span>عملًا للتحميل المباشر</span></div>' +
+          '</div>' +
+            '<form class="hero-search" data-action="hero-search-form" autocomplete="off">' +
+              '<div class="hero-search__box">' +
+                '<span class="hero-search__icon">' + Icons.search({ size: 20 }) + '</span>' +
+                '<input id="hero-search-input" class="hero-search__input" type="search" placeholder="ابحث عن أديب، رواية، مسرحية، ديوان أو كتاب فكري..." aria-label="البحث في سور الأزبكية" />' +
+                '<button type="submit" class="hero-search__submit">بحث</button>' +
+              '</div>' +
+              '<div id="hero-search-dropdown"></div>' +
+            '</form>' +
+            '<div class="hero-chips">' +
+              '<span class="hero-chips__label">الأكثر بحثاً:</span>' +
+              popularChips.map(function (c) {
+                return '<a class="hero-chip" href="#/search?q=' + encodeURIComponent(c) + '">' + esc(c) + '</a>';
+              }).join('') +
+            '</div>' +
+            '<div class="hero-stats">' +
+              '<div class="hero-stat"><span class="hero-stat__value">' + stats.totalAuthors + '</span><span class="hero-stat__label">أديباً ومفكراً</span></div>' +
+              '<div class="hero-stat"><span class="hero-stat__value">' + stats.totalWorks + '</span><span class="hero-stat__label">عملاً أدبياً</span></div>' +
+              '<div class="hero-stat"><span class="hero-stat__value">' + stats.totalGenres + '</span><span class="hero-stat__label">فروع رئيسية</span></div>' +
+              '<div class="hero-stat"><span class="hero-stat__value">PDF</span><span class="hero-stat__label">العمل الكامل للتحميل</span></div>' +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</section>' +
