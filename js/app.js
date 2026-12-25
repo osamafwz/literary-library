@@ -129,7 +129,7 @@
   }
 
   function updateDocumentTitle(title) {
-    document.title = title ? title + ' — سور الأزبكية' : 'سور الأزبكية — الثقافة للجميع';
+    document.title = title ? title + ' — سور الأزبكية' : 'سور الأزبكية — أي كتاب ببلاش';
   }
 
   // =========================================================================
@@ -202,7 +202,7 @@
         '</div>' +
         '<div class="container hero__inner hero-layout">' +
           '<div class="hero__content">' +
-            '<div class="hero__eyebrow">الثقافة للجميع</div>' +
+            '<div class="hero__eyebrow">أي كتاب ببلاش</div>' +
             '<h1 class="hero__title">الأدب العربي والعالمي في مكان واحد</h1>' +
             '<p class="hero__lead">ابحث عن العمل أو المؤلف، وافتح صفحة الكتاب، وحمّل النسخة الكاملة PDF بضغطة واحدة دون مغادرة السور.</p>' +
             '<form class="hero-search" data-action="hero-search-form" autocomplete="off">' +

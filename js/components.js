@@ -257,7 +257,7 @@
           Icons.logoMark({ size: 52 }) +
           '<span class="brand-text">' +
             '<span class="brand-title">سور الأزبكية</span>' +
-            '<span class="brand-subtitle">الثقافة للجميع</span>' +
+            '<span class="brand-subtitle">أي كتاب ببلاش</span>' +
           '</span>' +
         '</a>' +
         '<nav class="header-nav" aria-label="التنقل الرئيسي">' +
@@ -302,10 +302,10 @@
                 Icons.logoMark({ size: 52 }) +
                 '<span class="brand-text">' +
                   '<span class="brand-title">سور الأزبكية</span>' +
-                  '<span class="brand-subtitle">الثقافة للجميع</span>' +
+                  '<span class="brand-subtitle">أي كتاب ببلاش</span>' +
                 '</span>' +
               '</a>' +
-              '<p class="footer-brand__desc">الثقافة للجميع: أعمال كاملة من الأدب العربي والعالمي للبحث والتحميل المباشر.</p>' +
+              '<p class="footer-brand__desc">أي كتاب ببلاش: أعمال كاملة من الأدب العربي والعالمي للبحث والتحميل المباشر.</p>' +
             '</div>' +
             '<div>' +
               '<h3 class="footer-heading">الأقسام الرئيسية</h3>' +
@@ -334,7 +334,7 @@
             '</div>' +
           '</div>' +
           '<div class="footer-bottom">' +
-            '<span>© سور الأزبكية — الثقافة للجميع — جميع الأدباء مرتّبون افتراضياً حسب الأكثر أهمية وتأثيراً</span>' +
+            '<span>© سور الأزبكية — أي كتاب ببلاش — جميع الأدباء مرتّبون افتراضياً حسب الأكثر أهمية وتأثيراً</span>' +
             '<span>حمّل العمل الكامل بصيغة PDF من صفحة كل عمل</span>' +
           '</div>' +
         '</div>' +
