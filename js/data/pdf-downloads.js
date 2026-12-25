@@ -10,8 +10,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "bayn-al-qasrayn": {
     "pdfUrl": "https://archive.org/download/naguib-mahfouz-bayn-al-qasrayn/%D9%86%D8%AC%D9%8A%D8%A8%20%D9%85%D8%AD%D9%81%D9%88%D8%B8%20%D8%A8%D9%8A%D9%86%20%D8%A7%D9%84%D9%82%D8%B5%D8%B1%D9%8A%D9%86_text.pdf",
     "languageKind": "arabic",
-    "publisher": "Anchor Books",
-    "coverSrc": "https://archive.org/services/img/naguib-mahfouz-bayn-al-qasrayn",
+    "publisher": "مكتبة مصر",
+    "coverSrc": "https://braichposters.com/cdn/shop/files/IMG_9625_1024x1024.jpg?v=1701944999",
     "sizeLabel": "11.8 MB"
   },
   "awlad-haratina": {
