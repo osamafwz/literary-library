@@ -201,11 +201,11 @@
             '</div>' +
           '</div>' +
           '<div class="hero-cover-fan" aria-label="أغلفة مختارة من سور الأزبكية">' +
-            '<a class="hero-fan-book hero-fan-book--1" href="#/work/al-shawqiyyat"><img src="assets/covers/al-shawqiyyat.jpg" alt="غلاف الشوقيات" /></a>' +
-            '<a class="hero-fan-book hero-fan-book--2" href="#/work/al-ayyam"><img src="assets/covers/al-ayyam.jpg" alt="غلاف الأيام" /></a>' +
-            '<a class="hero-fan-book hero-fan-book--3" href="#/work/bayn-al-qasrayn"><img src="assets/covers/bayn-al-qasrayn.jpg" alt="غلاف بين القصرين" /></a>' +
-            '<a class="hero-fan-book hero-fan-book--4" href="#/work/muqaddimat-ibn-khaldun"><img src="assets/covers/muqaddimat-ibn-khaldun.jpg" alt="غلاف المقدمة" /></a>' +
-            '<a class="hero-fan-book hero-fan-book--5" href="#/work/mawsim-al-hijra-ila-al-shamal"><img src="assets/covers/mawsim-al-hijra-ila-al-shamal.jpg" alt="غلاف موسم الهجرة إلى الشمال" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--1" href="#/work/al-shawqiyyat"><img src="https://8ghrb.com/wp-content/uploads/2016/05/22-448.png" alt="غلاف الشوقيات" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--2" href="#/work/al-ayyam"><img src="https://8ghrb.com/wp-content/uploads/2015/06/1679.jpg" alt="غلاف الأيام" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--3" href="#/work/bayn-al-qasrayn"><img src="https://8ghrb.com/wp-content/uploads/2017/03/22-166.png" alt="غلاف بين القصرين" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--4" href="#/work/muqaddimat-ibn-khaldun"><img src="https://8ghrb.com/wp-content/uploads/2015/07/28.jpg" alt="غلاف المقدمة" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--5" href="#/work/mawsim-al-hijra-ila-al-shamal"><img src="https://8ghrb.com/wp-content/uploads/2015/12/2243.jpg" alt="غلاف موسم الهجرة إلى الشمال" /></a>' +
             '<div class="hero-fan-badge"><strong>' + stats.totalWorks + '</strong><span>عملًا للتحميل المباشر</span></div>' +
           '</div>' +
         '</div>' +
