@@ -48,15 +48,9 @@
     logoMark: function (opts) {
       var o = parseOpts(opts, 52);
       var cls = o.className ? 'icon icon-logo-mark ' + o.className : 'icon icon-logo-mark';
+      var retina = o.size * 2;
       return (
-        '<svg class="' + cls + '" width="' + o.size + '" height="' + o.size +
-        '" viewBox="0 0 96 96" aria-hidden="true" focusable="false">' +
-        '<rect width="96" height="96" rx="48" fill="#5f7561" />' +
-        '<circle cx="48" cy="48" r="34" fill="none" stroke="#f7f2e7" stroke-width="4" />' +
-        '<path d="M48 14v12M24 24l8 9M72 24l-8 9M14 48h12M70 48h12" stroke="#f7f2e7" stroke-width="4" stroke-linecap="round" />' +
-        '<path d="M29 58c6-4 13-4 19 1 6-5 13-5 19-1v13c-6-4-13-4-19 1-6-5-13-5-19-1z" fill="#f7f2e7" />' +
-        '<path d="M48 59v13" stroke="#b08a45" stroke-width="3" />' +
-        '</svg>'
+        '<img class="' + cls + '" src="assets/logo-' + retina + '.png" srcset="assets/logo-' + o.size + '.png 1x, assets/logo-' + retina + '.png 2x" width="' + o.size + '" height="' + o.size + '" alt="" aria-hidden="true" decoding="async">'
       );
     },
     search: function (opts) {
