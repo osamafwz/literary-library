@@ -279,6 +279,13 @@
             Icons.menu({ size: 20 }) +
           '</button>' +
         '</div>' +
+        '<nav class="mobile-bottom-nav" aria-label="التنقل السريع">' +
+          '<a class="mobile-bottom-btn' + (isHome ? ' is-active' : '') + '" href="#/">' + Icons.library({ size: 20 }) + '<span>الرئيسية</span></a>' +
+          '<a class="mobile-bottom-btn' + (isArabic ? ' is-active' : '') + '" href="#/section/arabic">' + Icons.bookOpen({ size: 20 }) + '<span>عربي</span></a>' +
+          '<button type="button" class="mobile-bottom-btn mobile-bottom-btn--search" data-action="open-search" aria-label="البحث">' + Icons.search({ size: 21 }) + '<span>بحث</span></button>' +
+          '<a class="mobile-bottom-btn' + (isWorld ? ' is-active' : '') + '" href="#/section/world">' + Icons.globe({ size: 20 }) + '<span>عالمي</span></a>' +
+          '<a class="mobile-bottom-btn' + (isSaved ? ' is-active' : '') + '" href="#/saved">' + Icons.bookmark({ size: 20 }) + '<span>محفوظات</span></a>' +
+        '</nav>' +
       '</div>'
     );
   }
