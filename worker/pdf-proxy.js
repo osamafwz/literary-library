@@ -19,6 +19,8 @@ const ALLOWED_HOSTS = new Set([
   'www.q8castle.com',
   'q8castle.com',
   'bookleaks.com',
+  'www.bookleaks.com',
+  'book-shadow.com',
   'foulabook.com',
 ]);
 
