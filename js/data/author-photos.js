@@ -1173,10 +1173,15 @@
     "ha99": "https://upload.wikimedia.org/wikipedia/commons/6/60/Princess_Kadria_Hussein_in_1909.jpg",
     "ha991": "https://commons.wikimedia.org/wiki/Special:FilePath/Amitav%20Ghosh%20%2833426517822%29.jpg?width=500",
     "ha999": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Profpaulkennedy.jpg/500px-Profpaulkennedy.jpg",
-    "imru-al-qays": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Imru_al-Qays.png/500px-Imru_al-Qays.png"
+    "imru-al-qays": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Imru_al-Qays.png/500px-Imru_al-Qays.png",
+    "abbas-mahmoud-al-aqqad": "assets/authors/abbass-mahmoud-al-aqqad.png",
+    "dante": "assets/authors/dante-alighieri.png"
   };
   [window.LibraryArabicAuthors || [], window.LibraryWorldAuthors || []].forEach(function (list) {
-    list.forEach(function (a) { if (!a.portraitSrc && photos[a.id]) a.portraitSrc = photos[a.id]; });
+    list.forEach(function (a) {
+      if (a.id === 'abbas-mahmoud-al-aqqad' || a.id === 'dante') a.portraitSrc = photos[a.id];
+      else if (!a.portraitSrc && photos[a.id]) a.portraitSrc = photos[a.id];
+    });
   });
   window.LibraryAuthorPhotos = photos;
 })(window);
