@@ -3614,3 +3614,29 @@ html,body{overflow-x:clip}
   .mobile-bottom-btn.is-active{background:#627161;color:#F7F0DE}
   .mobile-bottom-btn--search{background:#D0B584;color:#354641}
 }
+
+/* Compact hero — Osama: reduce red-marked gaps, marquee above search bar */
+.hero{min-height:0;margin-block:clamp(.6rem,1.6vw,1.1rem)}
+.hero__content{padding-block:clamp(1.1rem,2.4vw,1.8rem)}
+.hero__eyebrow{margin-block-end:.6rem}
+.hero__title{line-height:1.12;margin-block-end:.45rem}
+.hero__lead{line-height:1.65;margin-block-end:.85rem}
+.hero-marquee{padding:.25rem 0 3.1rem;margin-block-end:.35rem}
+.hero-marquee-track{padding:.45rem 0}
+.hero-marquee-book{width:clamp(5.6rem,8.5vw,7.4rem);margin-right:1.1rem;border-radius:.8rem;box-shadow:0 14px 34px rgba(53,70,65,.24)}
+.hero-marquee-badge{bottom:.15rem;min-width:8.5rem;padding:.5rem .9rem;border-radius:1rem}
+.hero-marquee-badge strong{font-size:1.35rem}
+.hero-marquee-badge span{font-size:.76rem}
+.hero-search{margin-block-end:.7rem}
+.hero-chips{gap:.45rem}
+.hero-stats{gap:.75rem;margin-block-start:.85rem;padding-block-start:0}
+.hero-stat{padding:.7rem 1rem}
+@media(max-width:1050px){.hero-marquee{margin-top:0}}
+@media(max-width:640px){
+  .hero{margin:.6rem}
+  .hero__content{padding-block:1rem}
+  .hero-marquee{padding-bottom:2.9rem}
+  .hero-marquee-book{width:5.4rem;margin-right:.85rem}
+  .hero-stats{gap:.6rem;margin-block-start:.75rem}
+  .hero-stat{padding:.65rem .85rem}
+}
