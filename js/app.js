@@ -227,11 +227,11 @@
             '</div>' +
           '</div>' +
           '<div class="hero-cover-fan" aria-label="أغلفة مختارة من سور الأزبكية">' +
-            '<a class="hero-fan-book hero-fan-book--1" href="#/work/al-shawqiyyat"><img src="https://8ghrb.com/wp-content/uploads/2016/05/22-448.png" alt="غلاف الشوقيات" /></a>' +
-            '<a class="hero-fan-book hero-fan-book--2" href="#/work/al-ayyam"><img src="https://8ghrb.com/wp-content/uploads/2015/06/1679.jpg" alt="غلاف الأيام" /></a>' +
-            '<a class="hero-fan-book hero-fan-book--3" href="#/work/bayn-al-qasrayn"><img src="https://8ghrb.com/wp-content/uploads/2017/03/22-166.png" alt="غلاف بين القصرين" /></a>' +
-            '<a class="hero-fan-book hero-fan-book--4" href="#/work/muqaddimat-ibn-khaldun"><img src="https://8ghrb.com/wp-content/uploads/2015/07/28.jpg" alt="غلاف المقدمة" /></a>' +
-            '<a class="hero-fan-book hero-fan-book--5" href="#/work/mawsim-al-hijra-ila-al-shamal"><img src="https://8ghrb.com/wp-content/uploads/2015/12/2243.jpg" alt="غلاف موسم الهجرة إلى الشمال" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--1" href="#/work/h85847308"><img src="assets/fan/qasr-al-shawq.png" alt="غلاف قصر الشوق" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--2" href="#/work/g61345-1"><img src="assets/fan/kalimat-al-sirr.png" alt="غلاف كلمة السر" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--3" href="#/work/g118943-1"><img src="assets/fan/al-komedia-al-ilahiya-al-jahim.png" alt="غلاف الكوميديا الإلهية: الجحيم" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--4" href="#/work/g672-1"><img src="assets/fan/al-fil-al-azraq.png" alt="غلاف الفيل الأزرق" /></a>' +
+            '<a class="hero-fan-book hero-fan-book--5" href="#/work/love-in-the-time-of-cholera"><img src="assets/fan/al-hubb-fi-zaman-al-kolera.png" alt="غلاف الحب في زمن الكوليرا" /></a>' +
             '<div class="hero-fan-badge"><strong>' + stats.totalWorks + '</strong><span>عملًا للتحميل المباشر</span></div>' +
           '</div>' +
         '</div>' +
