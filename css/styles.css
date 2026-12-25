@@ -1,8 +1,17 @@
 /* ==========================================================================
-   المكتبة الأدبية — Archival Editorial Design System
-   Warm Parchment (Light) & Night Reading Salon (Dark)
+   سور الأزبكية — Stone Design System
+   Astryx Stone (Light) & Stone Night (Dark)
    100% RTL Logical Properties • Zero letter-spacing on Arabic
    ========================================================================== */
+
+@font-face{font-family:'Aref Ruqaa';src:url('../assets/fonts/ArefRuqaa-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Aref Ruqaa';src:url('../assets/fonts/ArefRuqaa-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('../assets/fonts/IBMPlexSansArabic-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('../assets/fonts/IBMPlexSansArabic-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('../assets/fonts/IBMPlexSansArabic-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('../assets/fonts/IBMPlexSansArabic-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+
 
 /* --------------------------------------------------------------------------
    1. DESIGN TOKENS
@@ -11,43 +20,43 @@
   color-scheme: light;
 
   /* Core Surfaces & Canvas (Light Parchment) */
-  --bg-canvas: #F8F4EC;
-  --bg-surface: #FFFDF9;
-  --bg-subtle: #F1EBE0;
+  --bg-canvas: #E9EAF0;
+  --bg-surface: #F7F7FA;
+  --bg-subtle: #DEDFE8;
   --bg-elevated: #FFFFFF;
-  --bg-header: rgba(248, 244, 236, 0.88);
-  --bg-overlay: rgba(24, 19, 16, 0.62);
+  --bg-header: rgba(233, 234, 240, 0.94);
+  --bg-overlay: rgba(36, 38, 45, 0.62);
 
   /* Typography Ink */
-  --ink-primary: #221916;
-  --ink-secondary: #52423A;
-  --ink-muted: #6E5B50;
-  --ink-on-dark: #F8F4EC;
+  --ink-primary: #24262D;
+  --ink-secondary: #4B4F5C;
+  --ink-muted: #666B78;
+  --ink-on-dark: #F7F2E7;
   --ink-on-dark-muted: rgba(248, 244, 236, 0.82);
 
   /* Division Brand — Arabic Literature (Burgundy Leather) */
-  --brand-primary: #7A1F2B;
-  --brand-primary-hover: #5E151F;
-  --brand-link: #7A1F2B;
-  --brand-tint: #F5E9EA;
-  --brand-border: #D9B6BB;
+  --brand-primary: #24262D;
+  --brand-primary-hover: #343741;
+  --brand-link: #24262D;
+  --brand-tint: #E3E4EC;
+  --brand-border: #C8CAD6;
 
   /* Division Brand — World Literature (Archival Forest) */
-  --world-primary: #244F40;
-  --world-primary-hover: #1B3D31;
-  --world-link: #244F40;
-  --world-tint: #E7F0EC;
-  --world-border: #B2CFC3;
+  --world-primary: #5F7561;
+  --world-primary-hover: #4D624F;
+  --world-link: #4D624F;
+  --world-tint: #E7ECE7;
+  --world-border: #B9C4B9;
 
   /* Brass & Gilded Ornaments */
-  --brass-decor: #A68246;
-  --brass-text: #785821;
-  --brass-tint: #F5EEDF;
+  --brass-decor: #B08A45;
+  --brass-text: #80612B;
+  --brass-tint: #F3EBDD;
 
   /* Borders & Hairlines */
-  --border-subtle: #E4D9C8;
-  --border-strong: #CBBBA2;
-  --border-gilded: #C9AD79;
+  --border-subtle: #D4D6DF;
+  --border-strong: #B9BBC8;
+  --border-gilded: #C8CAD6;
 
   /* Semantic Status Tokens */
   --status-available-bg: #E6F2EB;
@@ -82,7 +91,7 @@
   --branch-memoirs-border: #BCCCDC;
 
   /* Typography */
-  --font-display: "Amiri", "Traditional Arabic", Georgia, serif;
+  --font-display: "Aref Ruqaa", Georgia, serif;
   --font-ui: "IBM Plex Sans Arabic", "Tajawal", system-ui, -apple-system, sans-serif;
   --font-ltr-serif: "Cormorant Garamond", Georgia, serif;
   --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
@@ -96,9 +105,9 @@
   /* Radii */
   --radius-xs: 0.25rem;
   --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 0.875rem;
-  --radius-xl: 1.125rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
   --radius-pill: 9999px;
 
   /* Shadows — Warm archival umber tint */
@@ -128,38 +137,38 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-canvas: #181310;
-  --bg-surface: #221B17;
-  --bg-subtle: #2B221D;
-  --bg-elevated: #2F251F;
-  --bg-header: rgba(24, 19, 16, 0.9);
+  --bg-canvas: #17181D;
+  --bg-surface: #22242B;
+  --bg-subtle: #2A2C35;
+  --bg-elevated: #2F313B;
+  --bg-header: rgba(23, 24, 29, 0.94);
   --bg-overlay: rgba(10, 7, 5, 0.78);
 
-  --ink-primary: #EFE6D5;
-  --ink-secondary: #C9B9A2;
-  --ink-muted: #A7947D;
+  --ink-primary: #F2F2F5;
+  --ink-secondary: #C9CAD3;
+  --ink-muted: #A2A5B2;
   --ink-on-dark: #F5EEE0;
   --ink-on-dark-muted: rgba(245, 238, 224, 0.8);
 
-  --brand-primary: #9C2F3E;
-  --brand-primary-hover: #B2394A;
-  --brand-link: #E08691;
-  --brand-tint: #382023;
-  --brand-border: #6B343B;
+  --brand-primary: #E9EAF0;
+  --brand-primary-hover: #FFFFFF;
+  --brand-link: #F2F2F5;
+  --brand-tint: #30323D;
+  --brand-border: #4A4D5A;
 
-  --world-primary: #326B56;
-  --world-primary-hover: #3D8067;
-  --world-link: #7FC2A7;
-  --world-tint: #1D3029;
-  --world-border: #385E50;
+  --world-primary: #71806D;
+  --world-primary-hover: #87967F;
+  --world-link: #B7C5B2;
+  --world-tint: #263027;
+  --world-border: #465646;
 
   --brass-decor: #B89352;
   --brass-text: #D4B16A;
   --brass-tint: #2F2619;
 
-  --border-subtle: #3A2F28;
-  --border-strong: #534338;
-  --border-gilded: #6E5838;
+  --border-subtle: #353743;
+  --border-strong: #4A4D5A;
+  --border-gilded: #4A4D5A;
 
   --status-available-bg: #1B3027;
   --status-available-ink: #84CAA8;
@@ -3335,14 +3344,14 @@ ul, ol {
   }
 
   .dossier-brand {
-    font-family: "Amiri", Georgia, serif;
+    font-family: "Aref Ruqaa", Georgia, serif;
     font-size: 15pt;
     font-weight: 700;
     color: #7A1F2B;
   }
 
   .dossier-title {
-    font-family: "Amiri", Georgia, serif;
+    font-family: "Aref Ruqaa", Georgia, serif;
     font-size: 24pt;
     font-weight: 700;
     color: #1A1412;
@@ -3383,7 +3392,7 @@ ul, ol {
   }
 
   .dossier-section h2 {
-    font-family: "Amiri", Georgia, serif;
+    font-family: "Aref Ruqaa", Georgia, serif;
     font-size: 14pt;
     color: #7A1F2B;
     border-block-end: 1px solid #E4D9C8;
@@ -3396,7 +3405,7 @@ ul, ol {
     padding: 10pt 14pt;
     border-inline-start: 3px solid #A68246;
     background: #FAF7F1;
-    font-family: "Amiri", Georgia, serif;
+    font-family: "Aref Ruqaa", Georgia, serif;
     font-size: 13pt;
     line-height: 1.8;
   }
@@ -3414,11 +3423,11 @@ ul, ol {
 
 /* Decorated name plaque + external full-work links */
 .author-plaque__ornament{font-family:var(--font-display,serif);letter-spacing:.35em;color:var(--brass,#c9ad79);font-size:1rem;text-align:center}
-.author-plaque__decorated-name{font-family:'Aref Ruqaa','Amiri',serif;font-weight:700;font-size:clamp(1.35rem,3.2vw,2.2rem);line-height:1.5;text-align:center;padding:0 .75rem;color:var(--brand,#7a1f2b);text-shadow:0 1px 0 rgba(201,173,121,.45)}
+.author-plaque__decorated-name{font-family:'Aref Ruqaa',Georgia,serif;font-weight:700;font-size:clamp(1.35rem,3.2vw,2.2rem);line-height:1.5;text-align:center;padding:0 .75rem;color:var(--brand-primary);text-shadow:0 1px 0 rgba(201,173,121,.45)}
 .external-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
 .external-link-card{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--border,#ddd);border-radius:12px;text-decoration:none;background:var(--surface,#fff);transition:transform .15s ease,border-color .15s ease}
 .external-link-card:hover{transform:translateY(-2px);border-color:var(--brass,#c9ad79)}
-.external-link-card__source{font-weight:700;color:var(--brand,#7a1f2b)}
+.external-link-card__source{font-weight:700;color:var(--brand-primary)}
 .external-link-card__kind{font-size:.92rem}
 .external-link-card__label{font-size:.85rem;opacity:.75}
 
@@ -3438,3 +3447,81 @@ ul, ol {
 .work-cover--actual .work-cover__img{object-fit:contain;background:#efe7d8}
 .work-cover__fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:1.35rem 1.05rem}
 .work-cover__fallback[hidden]{display:none}
+
+
+/* ==========================================================================
+   سور الأزبكية — Astryx Stone application layer
+   ========================================================================== */
+.site-header{box-shadow:0 1px 0 var(--border-subtle)}
+.brand-title{font-size:1.65rem;line-height:1.05}
+.brand-subtitle{font-size:.8rem;color:var(--ink-secondary)}
+.icon-logo-mark{flex:0 0 auto;filter:drop-shadow(0 8px 18px rgba(36,38,45,.16))}
+.hero{
+  width:auto;
+  margin:clamp(1rem,3vw,2rem);
+  border:1px solid var(--border-subtle);
+  border-radius:clamp(1.5rem,4vw,2.75rem);
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 88% 12%,rgba(95,117,97,.22),transparent 34rem),
+    radial-gradient(circle at 8% 90%,rgba(176,138,69,.18),transparent 30rem),
+    var(--bg-subtle);
+  box-shadow:var(--shadow-md);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;
+  background-image:radial-gradient(var(--border-strong) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.hero__media{opacity:.16;filter:grayscale(.55) contrast(.92)}
+.hero__scrim{background:linear-gradient(270deg,var(--bg-subtle) 0%,color-mix(in srgb,var(--bg-subtle) 82%,transparent) 58%,color-mix(in srgb,var(--bg-subtle) 45%,transparent) 100%)}
+.hero__content{z-index:3}
+.hero__eyebrow{background:var(--bg-surface);border-color:var(--border-subtle);color:var(--ink-secondary);box-shadow:var(--shadow-xs)}
+.hero__title{color:var(--ink-primary);text-shadow:none;max-width:46rem}
+.hero__lead{color:var(--ink-secondary)}
+.hero-search__box{
+  border-color:var(--border-subtle);border-radius:var(--radius-pill);
+  background:color-mix(in srgb,var(--bg-surface) 88%,transparent);
+  backdrop-filter:blur(16px);box-shadow:var(--shadow-md);
+}
+.hero-search__submit{border-radius:var(--radius-pill)}
+.hero-chips__label{color:var(--ink-secondary)}
+.hero-chip{background:color-mix(in srgb,var(--bg-surface) 82%,transparent);border-color:var(--border-subtle);color:var(--ink-primary)}
+.hero-chip:hover{background:var(--bg-surface);border-color:var(--border-strong);color:var(--ink-primary)}
+.hero-stats{gap:1rem;border-block-start:0}
+.hero-stat{
+  min-width:8.5rem;padding:1rem 1.1rem;border:1px solid var(--border-subtle);
+  border-radius:var(--radius-lg);background:color-mix(in srgb,var(--bg-surface) 88%,transparent);
+  box-shadow:var(--shadow-xs)
+}
+.hero-stat__value{color:var(--ink-primary)}
+.hero-stat__label{color:var(--ink-muted)}
+.author-card,.work-card,.portal-card{
+  border-radius:var(--radius-xl);
+  transition:transform var(--dur-base) var(--ease-editorial),box-shadow var(--dur-base) var(--ease-editorial),border-color var(--dur-base) ease;
+}
+.author-card:hover,.work-card:hover,.portal-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.work-cover__img,.author-portrait__img{transition:transform var(--dur-slow) var(--ease-editorial)}
+.work-card:hover .work-cover__img,.author-card:hover .author-portrait__img{transform:scale(1.045)}
+.btn,.input,.select,.header-search-trigger,.nav-link{border-radius:var(--radius-pill)}
+.section-header__title,.author-hero__name,.work-detail__title{font-family:var(--font-display)}
+@media (prefers-reduced-motion:reduce){
+  .author-card,.work-card,.portal-card,.work-cover__img,.author-portrait__img{transition:none}
+  .author-card:hover,.work-card:hover,.portal-card:hover{transform:none}
+}
+@media (max-width:640px){
+  .hero{margin:.75rem;border-radius:1.5rem}
+  .brand-title{font-size:1.35rem}
+  .icon-logo-mark{width:44px;height:44px}
+  .hero-stat{min-width:calc(50% - .5rem)}
+}
+.pdf-download-btn{background:var(--brand-primary);color:var(--bg-surface);box-shadow:0 12px 28px rgba(36,38,45,.24)}
+.pdf-download-btn:hover{background:var(--brand-primary-hover);box-shadow:0 16px 34px rgba(36,38,45,.3)}
+.pdf-download-btn.is-started{background:#5f7561}
+.edition-section__title{display:flex;margin-block-end:.5rem}
+.work-cover--actual{background:var(--bg-subtle)}
+.work-cover--actual .work-cover__img{background:var(--bg-subtle)}
+.work-cover__fallback .work-cover__title,.work-cover__fallback .work-cover__author,.work-cover__fallback .work-cover__kicker{color:var(--ink-primary);text-shadow:none}
+html,body{overflow-x:clip}
+.author-hero__bio{color:var(--ink-secondary);line-height:1.95;margin-block:.75rem}
+@media(min-width:900px){.author-hero__grid{grid-template-columns:20rem 1fr}}
