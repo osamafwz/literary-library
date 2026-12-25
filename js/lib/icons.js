@@ -1,5 +1,5 @@
 /* ==========================================================================
-   المكتبة الأدبية — Crisp Inline SVG Icon Library
+   سور الأزبكية — Crisp Inline SVG Icon Library
    Classic browser global: window.LibraryIcons
    ========================================================================== */
 (function (window) {
@@ -46,20 +46,19 @@
 
   window.LibraryIcons = {
     logoMark: function (opts) {
-      var o = parseOpts(opts, 36);
+      var o = parseOpts(opts, 52);
       var cls = o.className ? 'icon icon-logo-mark ' + o.className : 'icon icon-logo-mark';
       return (
         '<svg class="' + cls + '" width="' + o.size + '" height="' + o.size +
-        '" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">' +
-        '<rect x="2" y="2" width="36" height="36" rx="7" fill="var(--brand-primary)" />' +
-        '<rect x="5.5" y="5.5" width="29" height="29" rx="4.5" stroke="var(--border-gilded)" stroke-width="1.2" opacity="0.9" />' +
-        '<path d="M20 12.5c-3.4 0-7.2 1.2-9.5 3v12.8c2.3-1.8 6.1-3 9.5-3 3.4 0 7.2 1.2 9.5 3V15.5c-2.3-1.8-6.1-3-9.5-3Z" stroke="#F8F4EC" stroke-width="1.7" stroke-linejoin="round"/>' +
-        '<line x1="20" y1="12.5" x2="20" y2="25.3" stroke="var(--border-gilded)" stroke-width="1.4" />' +
-        '<circle cx="20" cy="30.2" r="1.2" fill="var(--border-gilded)" />' +
+        '" viewBox="0 0 96 96" aria-hidden="true" focusable="false">' +
+        '<rect width="96" height="96" rx="48" fill="#5f7561" />' +
+        '<circle cx="48" cy="48" r="34" fill="none" stroke="#f7f2e7" stroke-width="4" />' +
+        '<path d="M48 14v12M24 24l8 9M72 24l-8 9M14 48h12M70 48h12" stroke="#f7f2e7" stroke-width="4" stroke-linecap="round" />' +
+        '<path d="M29 58c6-4 13-4 19 1 6-5 13-5 19-1v13c-6-4-13-4-19 1-6-5-13-5-19-1z" fill="#f7f2e7" />' +
+        '<path d="M48 59v13" stroke="#b08a45" stroke-width="3" />' +
         '</svg>'
       );
     },
-
     search: function (opts) {
       return icon('<circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/>', opts);
     },
