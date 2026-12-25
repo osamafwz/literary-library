@@ -1177,11 +1177,12 @@
     "abbas-mahmoud-al-aqqad": "assets/authors/abbass-mahmoud-al-aqqad.png",
     "dante": "assets/authors/dante-alighieri.png",
     "mahmoud-darwish": "assets/authors/mahmoud-darwish.png",
-    "tayeb-salih": "assets/authors/al-tayeb-salih.png"
+    "tayeb-salih": "assets/authors/al-tayeb-salih.png",
+    "yusuf-idris": "assets/authors/youssef-idris.png"
   };
   [window.LibraryArabicAuthors || [], window.LibraryWorldAuthors || []].forEach(function (list) {
     list.forEach(function (a) {
-      if (a.id === 'abbas-mahmoud-al-aqqad' || a.id === 'dante' || a.id === 'mahmoud-darwish' || a.id === 'tayeb-salih') a.portraitSrc = photos[a.id];
+      if (a.id === 'abbas-mahmoud-al-aqqad' || a.id === 'dante' || a.id === 'mahmoud-darwish' || a.id === 'tayeb-salih' || a.id === 'yusuf-idris') a.portraitSrc = photos[a.id];
       else if (!a.portraitSrc && photos[a.id]) a.portraitSrc = photos[a.id];
     });
   });
