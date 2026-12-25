@@ -3549,3 +3549,4 @@ html,body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.hero-fan-book{transition:none}}
 .hero-layout>*{min-width:0}.hero__content{min-width:0}.hero-search,.hero-search__box{max-width:100%}
 @media(max-width:640px){.hero__content{padding-inline:0}.hero__title{font-size:clamp(2.15rem,11vw,3rem)}.hero-search__input{font-size:.92rem}.hero-stats{display:grid;grid-template-columns:1fr 1fr}.hero-stat{min-width:0}}
+.site-header{background:var(--bg-canvas)}
