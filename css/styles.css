@@ -3640,3 +3640,31 @@ html,body{overflow-x:clip}
   .hero-stats{gap:.6rem;margin-block-start:.75rem}
   .hero-stat{padding:.65rem .85rem}
 }
+
+/* PWA install button — mobile header only, opposite the logo (left in RTL) */
+.pwa-install-btn{display:none}
+@media(max-width:767px){
+  .pwa-install-btn{
+    display:inline-flex;align-items:center;gap:.4rem;margin-inline-start:auto;
+    min-height:2.75rem;padding:.55rem 1rem;border:1px solid #D0B584;border-radius:999px;
+    background:#D0B584;color:#354641;font-family:inherit;font-size:.92rem;font-weight:800;
+    line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 8px 20px rgba(53,70,65,.28)
+  }
+  .pwa-install-btn:active{transform:scale(.96)}
+  .pwa-install-btn[hidden]{display:none}
+}
+html.pwa-installed .pwa-install-btn{display:none!important}
+.pwa-install-guide{
+  position:fixed;z-index:120;inset-inline:.75rem;bottom:calc(6rem + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:.8rem;padding:.85rem 1rem;
+  border:1px solid #D0B584;border-radius:1.25rem;background:#F7F0DE;color:#354641;
+  box-shadow:0 18px 45px rgba(53,70,65,.30);font-family:inherit
+}
+.pwa-install-guide__icon{flex:0 0 auto;border-radius:.8rem}
+.pwa-install-guide__text{flex:1;min-width:0}
+.pwa-install-guide__text strong{font-size:1rem}
+.pwa-install-guide__text p{margin:.2rem 0 0;font-size:.9rem;line-height:1.7;color:#627161}
+.pwa-install-guide__close{
+  flex:0 0 auto;width:2.2rem;height:2.2rem;border:0;border-radius:50%;
+  background:rgba(98,113,97,.14);color:#354641;font-size:1.25rem;line-height:1;cursor:pointer
+}
