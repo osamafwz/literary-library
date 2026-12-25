@@ -272,14 +272,7 @@
             '<span class="header-search-trigger__label">ابحث عن أديب أو عمل...</span>' +
             '<kbd class="ltr-kbd">Ctrl+K</kbd>' +
           '</button>' +
-          '<a class="icon-btn" href="#/saved" aria-label="مكتبتي المحفوظة" title="مكتبتي المحفوظة" style="position:relative;">' +
-            Icons.bookmark({ size: 18 }) +
-            (savedCount ? '<span class="nav-badge-count">' + savedCount + '</span>' : '') +
-          '</a>' +
-          '<button type="button" class="icon-btn" data-action="open-guide-modal" aria-label="دليل الأعمال" title="دليل الأعمال">' +
-            Icons.info({ size: 18 }) +
-          '</button>' +
-          '<button type="button" class="icon-btn" data-action="toggle-theme" aria-label="' + (theme === 'dark' ? 'التبديل للوضع النهاري' : 'التبديل لوضع القراءة الليلي') + '" title="' + (theme === 'dark' ? 'الوضع النهاري' : 'وضع القراءة الليلي') + '">' +
+          '<button type="button" class="icon-btn theme-toggle-btn" data-action="toggle-theme" aria-label="' + (theme === 'dark' ? 'التبديل للوضع النهاري' : 'التبديل لوضع القراءة الليلي') + '" title="' + (theme === 'dark' ? 'الوضع النهاري' : 'وضع القراءة الليلي') + '">' +
             (theme === 'dark' ? Icons.sun({ size: 18 }) : Icons.moon({ size: 18 })) +
           '</button>' +
           '<button type="button" class="icon-btn mobile-menu-btn" data-action="open-drawer" aria-label="فتح القائمة">' +
