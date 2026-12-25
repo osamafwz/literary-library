@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المكتبة الأدبية — خزانة الأدب العربي والعالمي</title>
+  <meta name="description" content="خزانة أدبية رقمية مُنسّقة تضم روائع الأدب العربي والعالمي عبر الرواية، المسرح، الفكر، الشعر، والسيرة والمذكرات — مع بطاقات قراءة، ملاحظات شخصية، وإصدارات عربية وأصلية.">
+  <meta name="theme-color" content="#7A1F2B">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:title" content="المكتبة الأدبية — خزانة الأدب العربي والعالمي">
+  <meta property="og:description" content="رحلة أرشيفية هادئة في عيون الأدب العربي والعالمي: مؤلفون، مؤلفات، اقتباسات مختارة، وبطاقات قراءة للطباعة.">
+
+  <!-- Minimal Archival Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%237A1F2B'/%3E%3Crect x='7' y='7' width='50' height='50' rx='6' fill='none' stroke='%23C9AD79' stroke-width='2'/%3E%3Cpath d='M32 18c-5 0-11 2-15 5v22c4-3 10-5 15-5 5 0 11 2 15 5V23c-4-3-10-5-15-5z' fill='none' stroke='%23F8F4EC' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cline x1='32' y1='18' x2='32' y2='40' stroke='%23C9AD79' stroke-width='2'/%3E%3C/svg%3E">
+
+  <!-- Pre-paint Theme Initialization (Zero Flash) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('literary_library_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Amiri, IBM Plex Sans Arabic, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">تخطَّ إلى المحتوى الرئيسي</a>
+
+  <div id="site-header" class="site-header-mount"></div>
+
+  <main id="main-content" class="main-content" tabindex="-1"></main>
+
+  <div id="site-footer" class="site-footer-mount"></div>
+
+  <div id="overlay-root" class="overlay-root"></div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="print-dossier-root" class="print-dossier-root" aria-hidden="true"></div>
+
+  <noscript>
+    <div style="max-width:42rem;margin:4rem auto;padding:2rem;text-align:center;font-family:'IBM Plex Sans Arabic',sans-serif;border:1px solid #C9AD79;background:#FFFDF9;color:#221916;border-radius:8px;">
+      <h1 style="font-family:'Amiri',serif;color:#7A1F2B;margin:0 0 0.75rem;">المكتبة الأدبية</h1>
+      <p style="margin:0;line-height:1.85;">يتطلب تصفّح الخزانة والبحث فيها تفعيل لغة JavaScript في المتصفح.</p>
+    </div>
+  </noscript>
+
+  <!-- Data Layer (classic global scripts for file:// and http:// compatibility) -->
+  <script src="js/data/meta.js"></script>
+  <script src="js/data/authors-arabic.js"></script>
+  <script src="js/data/works-arabic.js"></script>
+  <script src="js/data/authors-world.js"></script>
+  <script src="js/data/works-world.js"></script>
+  <script src="js/data/external-links.js"></script>
+
+  <!-- Core Helper Libraries -->
+  <script src="js/lib/icons.js"></script>
+  <script src="js/lib/arabic-search.js"></script>
+  <script src="js/lib/storage.js"></script>
+  <script src="js/lib/catalog.js"></script>
+  <script src="js/lib/pdf.js"></script>
+
+  <!-- UI Components & Application Router -->
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
