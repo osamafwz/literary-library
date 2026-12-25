@@ -266,6 +266,9 @@
           '<a class="nav-link' + (isWorld ? ' is-active' : '') + '" data-division="world" href="#/section/world">الأدب العالمي</a>' +
           '<a class="nav-link' + (isSaved ? ' is-active' : '') + '" href="#/saved">المحفوظات' + (savedCount ? ' (' + savedCount + ')' : '') + '</a>' +
         '</nav>' +
+        '<button type="button" class="pwa-install-btn" aria-label="حمّل التطبيق">' +
+          Icons.download({ size: 17 }) + '<span>حمّل التطبيق</span>' +
+        '</button>' +
         '<div class="header-actions">' +
           '<button type="button" class="header-search-trigger" data-action="open-search" aria-label="البحث السريع">' +
             Icons.search({ size: 16 }) +
