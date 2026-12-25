@@ -25,7 +25,7 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/al-liss-wal-kilab-naguib-mahfouz-pdf/%D9%86%D8%AC%D9%8A%D8%A8%20%D9%85%D8%AD%D9%81%D9%88%D8%B8%20%D8%A7%D9%84%D9%84%D8%B5%20%D9%88%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%A8_text.pdf",
     "languageKind": "arabic",
     "publisher": "Egyptian Book Center",
-    "coverSrc": "https://covers.openlibrary.org/b/id/14816596-L.jpg?default=false",
+    "coverSrc": "https://media.icn.com/media/storage/uploads/all/686ba0eb761f6.webp",
     "sizeLabel": "2.5 MB"
   },
   "asda-al-sira-al-dhatiyya": {
@@ -80,7 +80,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "al-tarif-bi-ibn-khaldun": {
     "pdfUrl": "https://archive.org/download/1951_20210313/%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%20%D8%A8%D8%A7%D8%A8%D9%86%20%D8%AE%D9%84%D8%AF%D9%88%D9%86%20%D9%88%D8%B1%D8%AD%D9%84%D8%AA%D9%87%20%D8%BA%D8%B1%D8%A8%D8%A7%20%D9%88%D8%B4%D8%B1%D9%82%D8%A7%20-%20%D9%84%D8%AC%D9%86%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A3%D9%84%D9%8A%D9%81%20%D9%88%D8%A7%D9%84%D8%AA%D8%B1%D8%AC%D9%85%D8%A9%20%D9%88%D8%A7%D9%84%D9%86%D8%B4%D8%B1%201951_text.pdf",
     "languageKind": "arabic",
-    "coverSrc": "https://archive.org/services/img/1951_20210313",
+    "publisher": "الهيئة العامة لقصور الثقافة",
+    "coverSrc": "https://egybookstore.com/cdn/shop/files/altaaryf-babn-khldon-orhlth-ghrba-oshrka-aabd-alrhmn-bn-khldon-alasdarat-alkdym-oalnadr-mtgr-ktb-msr-almktb-alflsfy-9587912_1200x.jpg?v=1788278348",
     "sizeLabel": "13.1 MB"
   },
   "ahl-al-kahf": {
@@ -121,8 +122,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "al-bukhala": {
     "pdfUrl": "https://archive.org/download/AAlexandrina-027926/027926%20-%20%D9%83%D8%AA%D8%A7%D8%A8%20%D8%A7%D9%84%D8%A8%D8%AE%D9%84%D8%A7%D8%A1_text.pdf",
     "languageKind": "arabic",
-    "publisher": "al-Jamʻīyah al-ʻArabīyah al-Saʻūdīyah lil-Thaqāfah wa-al-Funūn, Farʻ al-Qaṣīm bi-Rīdah",
-    "coverSrc": "https://archive.org/services/img/AAlexandrina-027926",
+    "publisher": "دار صادر",
+    "coverSrc": "https://adamstoresy.sooqnaa.com/_next/image?url=https%3A%2F%2Fcdn.sooqnaa.com%2Fproducts%2F78296935-32c7-4699-9e06-85e94c54ed0b%2Fimages%2F20260908195045_CiH2cLKA.jpg&w=828&q=75",
     "sizeLabel": "5.8 MB"
   },
   "al-shawqiyyat": {
@@ -156,7 +157,7 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/AAskZad-1258789/Book%20%D8%B3%D8%A7%D8%B1%D8%A9%20%5B1258789%5D%20---%20%D8%B9%D8%A8%D8%A7%D8%B3%20%D9%85%D8%AD%D9%85%D9%88%D8%AF%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%AF%20%28%D9%85%D8%A4%D9%84%D9%81%29.pdf",
     "languageKind": "arabic",
     "publisher": "Nawfal",
-    "coverSrc": "https://archive.org/services/img/AAskZad-1258789",
+    "coverSrc": "https://cdn.samawy.com/book/1017784/display/9609cb91b7af4613a1e98075ab0a7668.jpg",
     "sizeLabel": "1.1 MB"
   },
   "luzum-ma-la-yalzam": {
@@ -168,8 +169,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "risalat-al-ghufran": {
     "pdfUrl": "https://archive.org/download/kollhaga-risalat-al-ghufran/risalat-al-ghufran.pdf",
     "languageKind": "arabic",
-    "publisher": "Independently Published",
-    "coverSrc": "https://archive.org/services/img/kollhaga-risalat-al-ghufran",
+    "publisher": "دار الكتب العلمية",
+    "coverSrc": "https://cdn.salla.sa/wNpNy/nFO3HXKF0tInhI6PXKJbYUBF95OR53Qml8uAJlZF.jpg",
     "sizeLabel": "522 KB"
   },
   "jidariyya": {
@@ -190,7 +191,7 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/AAskZad-1295481/Book%20%D8%A7%D9%84%D9%86%D8%A8%D9%8A%20%5B1295481%5D%20---%20%D8%AC%D8%A8%D8%B1%D8%A7%D9%86%20%D8%AE%D9%84%D9%8A%D9%84%20%D8%AC%D8%A8%D8%B1%D8%A7%D9%86%20%28%D9%85%D8%A4%D9%84%D9%81%29_%D8%A3%D9%86%D8%B7%D9%88%D9%86%D9%8A%D9%88%D8%B3%20%D8%A8%D8%B4%D9%8A%D8%B1%20%28%D8%AA%D8%B1%D8%AC%D9%85%D8%A9%29.pdf",
     "languageKind": "arabic",
     "publisher": "Kitābunā lil-Nashr",
-    "coverSrc": "https://archive.org/services/img/AAskZad-1295481",
+    "coverSrc": "https://cdn.samawy.com/book/1008320/display/55fa678bbabc419b9c0dc8c57b29218f.jpg",
     "sizeLabel": "1.7 MB"
   },
   "al-ajniha-al-mutakassira": {
@@ -231,7 +232,7 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/elshandawily14383/%D8%B1%D8%AC%D8%A7%D9%84%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B4%D9%85%D8%B3%20%20%D8%AA%D8%A3%D9%84%D9%8A%D9%81%20%D8%BA%D8%B3%D8%A7%D9%86%20%D9%83%D9%86%D9%81%D8%A7%D9%86%D9%8A.pdf",
     "languageKind": "arabic",
     "publisher": "Mifraś, hotsaʾah le-or",
-    "coverSrc": "https://archive.org/services/img/elshandawily14383",
+    "coverSrc": "https://media.s-bol.com/18jm3mmWzNP3/nrRM517/550x786.jpg",
     "sizeLabel": "421 KB"
   },
   "al-bab": {
@@ -244,7 +245,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "qalat-li-al-samra": {
     "pdfUrl": "https://archive.org/download/AAskZad-1152358/Book%20%D9%82%D8%A7%D9%84%D8%AA%20%D9%84%D9%8A%20%D8%A7%D9%84%D8%B3%D9%85%D8%B1%D8%A7%D8%A1%20%5B1152358%5D%20---%20%D9%86%D8%B2%D8%A7%D8%B1%20%D9%82%D8%A8%D8%A7%D9%86%D9%8A%20%28%D9%85%D8%A4%D9%84%D9%81%29.pdf",
     "languageKind": "arabic",
-    "coverSrc": "https://archive.org/services/img/AAskZad-1152358",
+    "publisher": "نوفل",
+    "coverSrc": "https://www.kotobzone.com/wp-content/uploads/2026/10/qalat-li-al-samraa-naufal-9789953268903-324x486.webp",
     "sizeLabel": "3.8 MB"
   },
   "qissati-ma-al-shir": {
@@ -273,7 +275,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "al-malik-huwa-al-malik": {
     "pdfUrl": "https://archive.org/download/elshandawily13820/%D8%A7%D9%84%D9%85%D9%84%D9%83%20%D9%87%D9%88%20%D8%A7%D9%84%D9%85%D9%84%D9%83%20-%20%D8%B3%D8%B9%D8%AF%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D9%86%D9%88%D8%B3.pdf",
     "languageKind": "arabic",
-    "coverSrc": "https://archive.org/services/img/elshandawily13820",
+    "publisher": "دار الآداب",
+    "coverSrc": "https://maktabetalarab.com/cdn/shop/products/33637_600x.jpg?v=1685292224",
     "sizeLabel": "321 KB"
   },
   "tuqus-al-isharat-wal-tahawwulat": {
@@ -462,13 +465,13 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/AAskZad-1239286/Book%20%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%D8%A9%20%D9%85%D9%88%D8%B3%D9%89%20%5B1239286%5D%20---%20%D8%B3%D9%84%D8%A7%D9%85%D8%A9%20%D9%85%D9%88%D8%B3%D9%89%20%28%D9%85%D8%A4%D9%84%D9%81%29.pdf",
     "languageKind": "arabic",
     "publisher": "Dār al-Kātib al-Miṣrī",
-    "coverSrc": "https://archive.org/services/img/AAskZad-1239286",
+    "coverSrc": "https://covers.vitalbook.com/vbid/08093KTAB/width/320",
     "sizeLabel": "14.8 MB"
   },
   "bahithat-al-badiya": {
     "pdfUrl": "https://archive.org/download/njp.32101073507111/njp.32101073507111.pdf",
     "languageKind": "arabic",
-    "coverSrc": "https://archive.org/services/img/njp.32101073507111",
+    "coverSrc": "https://foxbookstores.com/wp-content/uploads/2026/07/%D8%A8%D8%A7%D8%AD%D8%AB%D8%A9-%D8%A7%D9%84%D8%A8%D8%A7%D8%AF%D9%8A%D8%A9-300x407.jpg",
     "sizeLabel": "3.2 MB"
   },
   "zulumat-wa-ashia": {
@@ -518,15 +521,15 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "kalila-wa-dimna": {
     "pdfUrl": "https://archive.org/download/AAskZad-1158416/Book%20%D9%83%D9%84%D9%8A%D9%84%D8%A9%20%D9%88%D8%AF%D9%85%D9%86%D8%A9%20%5B1158416%5D%20---%20%D8%AF%D9%8A%D8%A8%D9%8A%D8%A7%20-%20%D9%81%D9%8A%D9%84%D8%B3%D9%88%D9%81%20%D9%87%D9%86%D8%AF%D9%8A%20%28%D9%85%D8%A4%D9%84%D9%81%29_%D8%A7%D8%A8%D9%86%20%D8%A7%D9%84%D9%85%D9%82%D9%81%D8%B9%20%28%D8%AA%D8%B1%D8%AC%D9%85%D8%A9%29.pdf",
     "languageKind": "arabic",
-    "publisher": "Maktabat al-Qāhirah",
-    "coverSrc": "https://archive.org/services/img/AAskZad-1158416",
+    "publisher": "دار الكرمة",
+    "coverSrc": "https://assets.asfar.io/uploads/2026/12/kalila-and-dimna-ibn-al-muqaffa.jpg",
     "sizeLabel": "30.5 MB"
   },
   "al-adab-al-kabir": {
     "pdfUrl": "https://archive.org/download/AAskZad-1263357/Book%20%D8%A7%D9%84%D8%A3%D8%AF%D8%A8%20%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1%20%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D8%A8%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%20%5B1263357%5D%20---%20%D8%A7%D8%A8%D9%86%20%D8%A7%D9%84%D9%85%D9%82%D9%81%D8%B9%20%28%D9%85%D8%A4%D9%84%D9%81%29_%D8%A3%D8%AD%D9%85%D8%AF%20%D8%B2%D9%83%D9%8A%20%28%D8%AA%D8%AD%D9%82%D9%8A%D9%82%29.pdf",
     "languageKind": "arabic",
     "publisher": "ʻĀlam al-Kutub al-Ḥadīth",
-    "coverSrc": "https://archive.org/services/img/AAskZad-1263357",
+    "coverSrc": "https://cdn.salla.sa/YvENm/EikVzUgK68djSnajO2BMXwO4zSAD0ZzsaidvIYAf.jpg",
     "sizeLabel": "1.3 MB"
   },
   "diwan-abu-tammam": {
@@ -538,8 +541,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "al-hamasa": {
     "pdfUrl": "https://archive.org/download/1-1955_202107/%D9%8A%20%D8%A7%D9%84%D9%85%D8%A8%D9%87%D8%AC%20%D9%81%D9%8A%20%D8%AA%D9%81%D8%B3%D9%8A%D8%B1%20%D8%A7%D8%B3%D9%85%D8%A7%D8%A1%20%D8%B4%D8%B9%D8%B1%D8%A7%D8%A1%20%D8%AF%D9%8A%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D8%B3%D8%A9%20-%20%D9%85%D8%B7%D8%A8%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%82%D9%8A%20-%201929_text.pdf",
     "languageKind": "arabic",
-    "publisher": "Maṭbaʻat Abī al-Hawl",
-    "coverSrc": "https://archive.org/services/img/1-1955_202107",
+    "publisher": "دار ابن الجوزي",
+    "coverSrc": "https://cdn.salla.sa/YvENm/xjPceXlTVlbrYsHA9t6fNiD1Vw7szfkpdGXeLyLf.jpg",
     "sizeLabel": "2.9 MB"
   },
   "al-imta-wal-muanasa": {
@@ -552,22 +555,22 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "al-muqabasat": {
     "pdfUrl": "https://archive.org/download/AAskZad-1154608/Book%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D8%B3%D8%A7%D8%AA%20%5B1154608%5D%20---%20%D8%A3%D8%A8%D9%88%20%D8%AD%D9%8A%D8%A7%D9%86%20%D8%A7%D9%84%D8%AA%D9%88%D8%AD%D9%8A%D8%AF%D9%8A%20%28%D9%85%D8%A4%D9%84%D9%81%29_%D8%AD%D8%B3%D9%86%20%D8%A7%D9%84%D8%B3%D9%86%D8%AF%D9%88%D8%A8%D9%8A%20%28%D8%AA%D8%AD%D9%82%D9%8A%D9%82%29.pdf",
     "languageKind": "arabic",
-    "publisher": "Maṭbaʻat al-Irshād",
-    "coverSrc": "https://archive.org/services/img/AAskZad-1154608",
+    "publisher": "آفاق",
+    "coverSrc": "https://almasriahbookstores.com/cdn/shop/products/207038468_500x.jpg?v=1749738368",
     "sizeLabel": "8.6 MB"
   },
   "ihya-ulum-al-din": {
     "pdfUrl": "https://archive.org/download/phptop_gmail/%D8%A5%D8%AD%D9%8A%D8%A7%D8%A1%20%D8%B9%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86.pdf",
     "languageKind": "arabic",
-    "publisher": "Markaz al-Taʼṣīl lil-Dirāsāt wa-al-Buḥūth",
-    "coverSrc": "https://archive.org/services/img/phptop_gmail",
+    "publisher": "دار المعرفة",
+    "coverSrc": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1696975615i/162933310.jpg",
     "sizeLabel": "17.5 MB"
   },
   "al-munqidh-min-al-dalal": {
     "pdfUrl": "https://archive.org/download/almon9id_mina_dalal/%D8%A7%D9%84%D9%85%D9%86%D9%82%D8%B0%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B6%D9%84%D8%A7%D9%84.pdf",
     "languageKind": "arabic",
-    "publisher": "Dār Usāmah lil-Nashr wa-al-Tawzīʻ",
-    "coverSrc": "https://archive.org/services/img/almon9id_mina_dalal",
+    "publisher": "دار المنهاج",
+    "coverSrc": "https://cdn.salla.sa/YrBKl/8ffef7b3-27b9-4d7f-8edb-038029906380-674x1000-4V1Qz84GMGkh4WnsEMgfZVTAnQyj5mVaAc2sm1sB.png",
     "sizeLabel": "331 KB"
   },
   "fasl-al-maqal": {
@@ -601,19 +604,20 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/AAskZad-1252808/Book%20%D8%B2%D9%8A%D9%86%D8%A8%20%5B1252808%5D%20---%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%AD%D8%B3%D9%8A%D9%86%20%D9%87%D9%8A%D9%83%D9%84%20%28%D9%85%D8%A4%D9%84%D9%81%29.pdf",
     "languageKind": "arabic",
     "publisher": "Dār al-Hādī lil-Ṭibāʻah wa-al-Nashr wa-al-Tawzīʻ",
-    "coverSrc": "https://archive.org/services/img/AAskZad-1252808",
+    "coverSrc": "https://cdn.samawy.com/book/1035292/display/4fd1f400a78a46a99e9c177daa076642.jpg",
     "sizeLabel": "41.7 MB"
   },
   "hayat-muhammad": {
     "pdfUrl": "https://archive.org/download/AAskZad-1238408/Book%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%85%D8%AD%D9%85%D8%AF%20%5B1238408%5D%20---%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%AD%D8%B3%D9%8A%D9%86%20%D9%87%D9%8A%D9%83%D9%84%20%28%D9%85%D8%A4%D9%84%D9%81%29.pdf",
     "languageKind": "arabic",
     "publisher": "Muʼassasat al-Intishār al-ʻArabī",
-    "coverSrc": "https://archive.org/services/img/AAskZad-1238408",
+    "coverSrc": "https://cdn.salla.sa/vjgna/8ig79wjARODCoDQ5m8tgvjuIWDJCXNizIWD5ENsa.jpg",
     "sizeLabel": "49.9 MB"
   },
   "unshudat-al-matar": {
     "pdfUrl": "https://ar.wikisource.org/api/rest_v1/page/pdf/%D8%A3%D9%86%D8%B4%D9%88%D8%AF%D8%A9_%D8%A7%D9%84%D9%85%D8%B7%D8%B1",
-    "languageKind": "arabic"
+    "languageKind": "arabic",
+    "coverSrc": "https://www.neelwafurat.com/images/eg/abookstore/covers/normal/298/298361.jpg"
   },
   "manzil-al-aqnan": {
     "pdfUrl": "https://archive.org/download/lis01800/lis01800_text.pdf",
@@ -683,7 +687,7 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/20260327_20260327_0920/%D8%B4%D8%B1%D9%82%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D8%B3%D8%B7%20%23%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D9%85%D9%86%D9%8A%D9%81.pdf",
     "languageKind": "arabic",
     "publisher": "Dār al-Janūb",
-    "coverSrc": "https://archive.org/services/img/20260327_20260327_0920",
+    "coverSrc": "https://cdn.salla.sa/vpgda/25cb1f62-8c6d-4637-9b0e-4895782495ab-772.32502011263x1000-rlrVgqASz1u3toQHzz6U5CSJGWn9V9zm05Oinoor.jpg",
     "sizeLabel": "3.2 MB"
   },
   "bab-al-shams": {
@@ -695,13 +699,16 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "mamlakat-al-ghuraba": {
     "pdfUrl": "https://archive.org/download/Eng-books/Khoury%2C%20Elias%20-%20Kingdom%20of%20Strangers%2C%20The%20%28Arkansas%2C%201996%29.pdf",
     "languageKind": "english",
-    "publisher": "University of Arkansas Press",
-    "sizeLabel": "1.3 MB"
+    "publisher": "دار الآداب",
+    "sizeLabel": "1.3 MB",
+    "coverSrc": "https://binyanbooks.com/cdn/shop/files/8758.jpg?v=1776165776&width=400"
   },
   "aghani-mihyar-al-dimashqi": {
     "pdfUrl": "https://archive.org/download/1_20251008_202510/%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%D9%8A%D8%A9%201.pdf",
     "languageKind": "arabic",
-    "sizeLabel": "5.5 MB"
+    "sizeLabel": "5.5 MB",
+    "publisher": "دار العودة",
+    "coverSrc": "https://cdn.salla.sa/BbYxn/RdAdFqHwfigdbr9NfqNC2e2J1T8NuscawCobg7Fb.jpg"
   },
   "al-thabit-wal-mutahawwil": {
     "pdfUrl": "https://archive.org/download/thabit-wal-motahawil-adoniss/%D8%A7%D9%84%D8%AB%D8%A7%D8%A8%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D9%88%D9%84%20-%20%D8%A3%D8%AF%D9%88%D9%86%D9%8A%D8%B3%20-%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%204_text.pdf",
@@ -714,7 +721,7 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/AAskZad-1251936/Book%20%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9%20%D9%88%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%A8%20%5B1251936%5D%20---%20%D9%81%D9%8A%D8%AF%D9%88%D8%B1%20%D8%AF%D9%88%D8%B3%D8%AA%D9%88%D9%8A%D9%81%D8%B3%D9%83%D9%8A%20%28%D9%85%D8%A4%D9%84%D9%81%29_%D9%86%D8%B3%D9%8A%D9%85%20%D9%88%D8%A7%D9%83%D9%8A%D9%85%20%D9%8A%D8%A7%D8%B2%D8%AC%D9%89%20%28%D8%AA%D8%B1%D8%AC%D9%85%D8%A9%29_%D9%85%D9%85%D8%AF%D9%88%D8%AD%20%D8%A3%D8%A8%D9%88%20%D8%A7%D9%84%D9%88%D9%8A%20%28%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%29.pdf",
     "languageKind": "arabic",
     "publisher": "Fernando Pereira",
-    "coverSrc": "https://covers.openlibrary.org/b/id/13947662-L.jpg?default=false",
+    "coverSrc": "https://www.neelwafurat.com/images/lb/abookstore/covers/normal/285/285159.jpg",
     "sizeLabel": "4.1 MB"
   },
   "brothers-karamazov": {
@@ -728,7 +735,7 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/p7q09810/p7q09810_text.pdf",
     "languageKind": "arabic",
     "publisher": "Rosebud Publishing",
-    "coverSrc": "https://archive.org/services/img/p7q09810",
+    "coverSrc": "https://f.nooncdn.com/p/pzsku/ZF14B8A1405E6C3B1AA98Z/45/_/1778387883/8f611326-efaa-461b-afac-515c7f516e42.jpg?width=800",
     "sizeLabel": "37.7 MB"
   },
   "anna-karenina": {
@@ -755,7 +762,7 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/AAskZad-1237880/Book%20%D8%A7%D9%84%D8%A8%D8%A4%D8%B3%D8%A7%D8%A1%20%5B1237880%5D%20---%20%D9%81%D9%8A%D9%83%D8%AA%D9%88%D8%B1%20%D9%87%D9%88%D8%AC%D9%88%20%28%D9%85%D8%A4%D9%84%D9%81%29_%D8%B3%D8%A7%D9%85%D9%8A%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%A8%D9%8A%20%28%D8%AA%D8%B1%D8%AC%D9%85%D8%A9%29.pdf",
     "languageKind": "arabic",
     "publisher": "Zhong yang bian yi chu ban she",
-    "coverSrc": "https://archive.org/services/img/AAskZad-1237880",
+    "coverSrc": "https://binyanbooks.com/cdn/shop/products/lbws-ktb-ldb-llmy-fyktwr-hwjw-881896.jpg?v=1764277867",
     "sizeLabel": "6.6 MB"
   },
   "hunchback-of-notre-dame": {
@@ -884,8 +891,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "sorrows-of-young-werther": {
     "pdfUrl": "https://archive.org/download/00074962bsb/00074962bsb_text.pdf",
     "languageKind": "original",
-    "publisher": "Wagenbach",
-    "coverSrc": "https://archive.org/services/img/00074962bsb",
+    "publisher": "الأهلية",
+    "coverSrc": "https://assets.asfar.io/uploads/2022/10/15130420/alam-firtar-9786589090274.jpg",
     "sizeLabel": "6.6 MB"
   },
   "letter-from-an-unknown-woman": {
@@ -905,8 +912,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "macbeth": {
     "pdfUrl": "https://en.wikisource.org/api/rest_v1/page/pdf/Macbeth_%28Shakespeare%29",
     "languageKind": "original",
-    "publisher": "Thomson Learning",
-    "coverSrc": "https://covers.openlibrary.org/b/id/872432-L.jpg?default=false"
+    "publisher": "دار سامح",
+    "coverSrc": "https://sameh.se/img/title/9789190116425/preview.jpeg?v=9789190116425.jpg"
   },
   "king-lear": {
     "pdfUrl": "https://archive.org/download/20261012_20261012_2346/%D8%A7%D9%84%D9%85%D9%84%D9%83%20%D9%84%D9%8A%D8%B1%20%23%20%D9%88%D9%84%D9%8A%D9%85%20%D8%B4%D9%83%D8%B3%D8%A8%D9%8A%D8%B1%20%23%20%D8%AA%D8%B1%D8%AC%D9%85%D8%A9%20%D8%AC%D9%84%D8%A7%D9%84%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%23%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9%20%D9%84%D9%84%D9%83%D8%AA%D8%A8%20%D9%88%D8%A7%D9%84%D9%86%D8%B4%D8%B1%20._text.pdf",
@@ -919,7 +926,7 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/Oedipus.Rex.Sophocles.trans.Watling/Oedipus.Rex_Sophocles%5Btrans.Watling%5D.pdf",
     "languageKind": "original",
     "publisher": "Printed for Bernard Lintott, at the Cross-Keys between the two Temple Gates in Fleet-street",
-    "coverSrc": "https://archive.org/services/img/Oedipus.Rex.Sophocles.trans.Watling",
+    "coverSrc": "https://i.pinimg.com/originals/e2/36/ca/e236caa078074f592e082d25bbd9888e.jpg",
     "sizeLabel": "770 KB"
   },
   "antigone": {
@@ -932,21 +939,21 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/AAskZad-1292396/Book%20%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D8%AF%D9%85%D9%8A%D8%A9%20%5B1292396%5D%20---%20%D9%87%D9%86%D8%B1%D9%8A%D9%83%20%D8%A5%D8%A8%D8%B3%D9%86%20%28%D9%85%D8%A4%D9%84%D9%81%29_%D8%A3%D8%B3%D8%A7%D9%85%D8%A9%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%28%D8%AA%D8%B1%D8%AC%D9%85%D8%A9%29.pdf",
     "languageKind": "arabic",
     "publisher": "Reclam",
-    "coverSrc": "https://archive.org/services/img/AAskZad-1292396",
+    "coverSrc": "https://assets.asfar.io/uploads/2022/08/23060148/a-doll-house-henrik-ibsen-330x452.jpg",
     "sizeLabel": "7.3 MB"
   },
   "an-enemy-of-the-people": {
     "pdfUrl": "https://archive.org/download/AAskZad-1262002/Book%20%D9%85%D8%B3%D8%B1%D8%AD%D9%8A%D8%A9%20%D8%B9%D8%AF%D9%88%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%20%5B1262002%5D%20---%20%D9%87%D9%86%D8%B1%D9%8A%D9%83%20%D8%A5%D8%A8%D8%B3%D9%86%20%28%D9%85%D8%A4%D9%84%D9%81%29_%D8%A3%D8%B3%D8%A7%D9%85%D8%A9%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%28%D8%AA%D8%B1%D8%AC%D9%85%D8%A9%29.pdf",
     "languageKind": "arabic",
-    "publisher": "Gyldendal",
-    "coverSrc": "https://archive.org/services/img/AAskZad-1262002",
+    "publisher": "الأهلية",
+    "coverSrc": "https://reshehbook.com/cdn/shop/files/41EADB20-E784-48DD-95D0-C6AF7C140DFD.jpg?v=1744048939",
     "sizeLabel": "1.2 MB"
   },
   "waiting-for-godot": {
     "pdfUrl": "https://archive.org/download/SamuelBeckett_En-attendant-Godot/SamuelBeckett-EnAttendantGodot.pdf",
     "languageKind": "original",
-    "publisher": "Nelson",
-    "coverSrc": "https://archive.org/services/img/SamuelBeckett_En-attendant-Godot",
+    "publisher": "نينوى",
+    "coverSrc": "https://www.neelwafurat.com/images/lb/abookstore/covers/normal/217/217965.jpg",
     "sizeLabel": "9.3 MB"
   },
   "endgame-beckett": {
@@ -1035,14 +1042,14 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/bub_gb_tfOsreM1UnIC/bub_gb_tfOsreM1UnIC.pdf",
     "languageKind": "original",
     "publisher": "Trübner & Co.",
-    "coverSrc": "https://archive.org/services/img/bub_gb_tfOsreM1UnIC",
+    "coverSrc": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgwgxnmkfeaCOEsB1X7WYElYDrjb2uRXw7RqlybFo68QHJHOe0nwebY8VTW7DUOQqhxBAPMfNeUp7-EARemZPoFeJjp-gyDIsDEYPG0I4JEUekHaSoa7o0Xdkvu8_jPpaORwU6eOiAbghwxmHtfu6_8EWvTPzsnhg3RfjKIKv4CCX-C9_qz1Vw8tIx_/s800-rw-e360-l50/lis_en2410.jpg",
     "sizeLabel": "31.5 MB"
   },
   "essays-and-aphorisms": {
     "pdfUrl": "https://archive.org/download/counselsmaximsbe0000scho/counselsmaximsbe0000scho.pdf",
     "languageKind": "original",
     "publisher": "London, S. Sonnenschein & Co",
-    "coverSrc": "https://archive.org/services/img/counselsmaximsbe0000scho",
+    "coverSrc": "https://binyanbooks.com/cdn/shop/products/314515593_5667299786698840_7690165254637632671_n.jpg?v=1671434958&width=330",
     "sizeLabel": "8.3 MB"
   },
   "being-and-nothingness": {
@@ -1077,7 +1084,7 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://en.wikisource.org/api/rest_v1/page/pdf/Divina_Commedia",
     "languageKind": "original",
     "publisher": "Cambridge University Press",
-    "coverSrc": "https://covers.openlibrary.org/b/id/11621024-L.jpg?default=false"
+    "coverSrc": "https://ibharbooks.com/cdn/shop/products/e2e1c776-3aea-4a79-9df6-3665c0e9d8d7_3.jpg?v=1655928909&width=400"
   },
   "la-vita-nuova": {
     "pdfUrl": "https://en.wikisource.org/api/rest_v1/page/pdf/Vita_Nuova",
@@ -1164,8 +1171,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "reveries-of-a-solitary-walker": {
     "pdfUrl": "https://archive.org/download/bub_gb_w54zSTrOX1IC/bub_gb_w54zSTrOX1IC.pdf",
     "languageKind": "original",
-    "publisher": "Droz",
-    "coverSrc": "https://archive.org/services/img/bub_gb_w54zSTrOX1IC",
+    "publisher": "المركز القومي للترجمة",
+    "coverSrc": "https://8ghrb.com/wp-content/uploads/2021/01/22-471.jpg",
     "sizeLabel": "14.4 MB"
   },
   "the-world-of-yesterday": {
@@ -1178,21 +1185,22 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "my-childhood-gorky": {
     "pdfUrl": "https://archive.org/download/mychildhoo00gork/mychildhoo00gork.pdf",
     "languageKind": "original",
-    "publisher": "New York, The Century Co",
-    "coverSrc": "https://archive.org/services/img/mychildhoo00gork",
+    "publisher": "الأهلية",
+    "coverSrc": "https://kotobon.com/uploads/products/45d41357558e129884f6.jpg",
     "sizeLabel": "19.2 MB"
   },
   "my-universities-gorky": {
     "pdfUrl": "https://archive.org/download/in.ernet.dli.2015.201106/2015.201106.My-Apprenticeship_text.pdf",
     "languageKind": "original",
     "publisher": "Izdatelʹstvo \"Ė\"",
-    "sizeLabel": "43.0 MB"
+    "sizeLabel": "43.0 MB",
+    "coverSrc": "https://www.elbaladbookstore.com/public/uploads/all/d8ogjmpTntGZFSqcnqZ1yQOSB4j991YviENt2hGa.jpg"
   },
   "the-diary-of-a-young-girl": {
     "pdfUrl": "https://archive.org/download/20260812_20260812_1525/%D9%8A%D9%88%D9%85%D9%8A%D8%A7%D8%AA%20%D8%A2%D9%86%20%D9%81%D8%B1%D8%A7%D9%86%D9%83.pdf",
     "languageKind": "arabic",
     "publisher": "Vallentine, Mitchell",
-    "coverSrc": "https://archive.org/services/img/20260812_20260812_1525",
+    "coverSrc": "https://images.nextory.com/9782304024562.jpg?fit=clip%26auto=format%26h=590%26w=443",
     "sizeLabel": "1.6 MB"
   },
   "a-moveable-feast": {
@@ -1246,14 +1254,14 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
     "pdfUrl": "https://archive.org/download/novelasejemplare01cerv/novelasejemplare01cerv.pdf",
     "languageKind": "original",
     "publisher": "Madrid, La Lectura",
-    "coverSrc": "https://archive.org/services/img/novelasejemplare01cerv",
+    "coverSrc": "https://images.nextory.com/8596547741442.jpg?fit=clip&auto=format&w=630",
     "sizeLabel": "23.9 MB"
   },
   "pride-and-prejudice": {
     "pdfUrl": "https://en.wikisource.org/api/rest_v1/page/pdf/Pride_and_Prejudice_%281817%29",
     "languageKind": "original",
     "publisher": "Editions Du Rocher",
-    "coverSrc": "https://covers.openlibrary.org/b/id/14348537-L.jpg?default=false"
+    "coverSrc": "https://cdn.salla.sa/mDXeN/e8afc907-c360-4722-bb93-c396b4bd9132-333.33333333333x500-MQQM0D5EbVv5LaKab2XNcKsUwhvukACBU3rejaAt.png"
   },
   "emma-austen": {
     "pdfUrl": "https://en.wikisource.org/api/rest_v1/page/pdf/Emma_%28Austen%29",
@@ -1284,7 +1292,8 @@ window.PDF_PROXY_BASE_URL = 'https://literary-pdf-proxy.osamafwz.workers.dev';
   "captains-daughter": {
     "pdfUrl": "https://archive.org/download/overalllibrary_gmail_20170306_1815/%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A7%D8%A8%D9%86%D8%A9%20%D8%A7%D9%84%D8%B6%D8%A7%D8%A8%D8%B7.pdf",
     "languageKind": "arabic",
-    "coverSrc": "https://archive.org/services/img/overalllibrary_gmail_20170306_1815",
+    "publisher": "دار التنوع الثقافي",
+    "coverSrc": "https://www.neelwafurat.com/images/lb/abookstore/covers/normal/443/443006.jpg",
     "sizeLabel": "11.0 MB"
   },
   "the-aleph": {
