@@ -3525,3 +3525,27 @@ ul, ol {
 html,body{overflow-x:clip}
 .author-hero__bio{color:var(--ink-secondary);line-height:1.95;margin-block:.75rem}
 @media(min-width:900px){.author-hero__grid{grid-template-columns:20rem 1fr}}
+
+/* Hero cover fan — exact visual carried from the approved prototype */
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(24rem,.92fr);align-items:center;gap:clamp(2rem,5vw,5rem);max-width:80rem}
+.hero-cover-fan{position:relative;z-index:3;min-height:31rem;direction:ltr}
+.hero-fan-book{position:absolute;top:50%;left:50%;width:clamp(10.5rem,15vw,13.5rem);aspect-ratio:3/4;overflow:hidden;border-radius:1rem;border:1px solid var(--border-subtle);box-shadow:0 24px 55px rgba(36,38,45,.28);transform-origin:50% 90%;transition:transform var(--dur-slow) var(--ease-editorial)}
+.hero-fan-book img{width:100%;height:100%;display:block;object-fit:cover}
+.hero-fan-book--1{transform:translate(-118%,-48%) rotate(-17deg);z-index:1}
+.hero-fan-book--2{transform:translate(-82%,-54%) rotate(-8deg);z-index:2}
+.hero-fan-book--3{transform:translate(-50%,-57%) rotate(0deg);z-index:5;width:clamp(12rem,17vw,15rem)}
+.hero-fan-book--4{transform:translate(-18%,-54%) rotate(8deg);z-index:3}
+.hero-fan-book--5{transform:translate(18%,-48%) rotate(17deg);z-index:1}
+.hero-cover-fan:hover .hero-fan-book--1{transform:translate(-132%,-50%) rotate(-21deg)}
+.hero-cover-fan:hover .hero-fan-book--2{transform:translate(-88%,-58%) rotate(-10deg)}
+.hero-cover-fan:hover .hero-fan-book--3{transform:translate(-50%,-61%) rotate(0deg)}
+.hero-cover-fan:hover .hero-fan-book--4{transform:translate(-12%,-58%) rotate(10deg)}
+.hero-cover-fan:hover .hero-fan-book--5{transform:translate(32%,-50%) rotate(21deg)}
+.hero-fan-badge{position:absolute;z-index:6;left:50%;bottom:1.2rem;transform:translateX(-50%);min-width:10rem;padding:.85rem 1.1rem;text-align:center;border:1px solid var(--border-subtle);border-radius:1.25rem;background:color-mix(in srgb,var(--bg-surface) 90%,transparent);backdrop-filter:blur(14px);box-shadow:var(--shadow-md);direction:rtl}
+.hero-fan-badge strong{display:block;font-family:var(--font-display);font-size:1.8rem;line-height:1;color:var(--ink-primary)}
+.hero-fan-badge span{font-size:.82rem;color:var(--ink-muted)}
+@media(max-width:1050px){.hero-layout{grid-template-columns:1fr}.hero-cover-fan{min-height:28rem;margin-top:-1rem}}
+@media(max-width:640px){.hero-cover-fan{min-height:23rem}.hero-fan-book{width:8.7rem}.hero-fan-book--3{width:10rem}.hero-fan-badge{bottom:.4rem}}
+@media(prefers-reduced-motion:reduce){.hero-fan-book{transition:none}}
+.hero-layout>*{min-width:0}.hero__content{min-width:0}.hero-search,.hero-search__box{max-width:100%}
+@media(max-width:640px){.hero__content{padding-inline:0}.hero__title{font-size:clamp(2.15rem,11vw,3rem)}.hero-search__input{font-size:.92rem}.hero-stats{display:grid;grid-template-columns:1fr 1fr}.hero-stat{min-width:0}}
