@@ -156,12 +156,29 @@
   function triggerDownload(info) {
     if (!info || !info.href) return false;
     if (info.status === 'external') {
-      window.open(info.href, '_blank', 'noopener,noreferrer');
-      return true;
+      return false;
     }
     var a = document.createElement('a');
     a.href = info.href;
     a.download = info.filename || 'book.pdf';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    return true;
+  }
+
+  function startDownload(work) {
+    var d = work && work.pdfDownload;
+    if (!d || !d.pdfUrl) return false;
+    var base = String(window.PDF_PROXY_BASE_URL || '').replace(/\/$/, '');
+    var filename = (work.titleAr || work.id || 'book') + '.pdf';
+    var href = base
+      ? base + '/?url=' + encodeURIComponent(d.pdfUrl) + '&name=' + encodeURIComponent(filename)
+      : d.pdfUrl;
+    var a = document.createElement('a');
+    a.href = href;
+    a.download = filename;
     a.rel = 'noopener';
     document.body.appendChild(a);
     a.click();
@@ -221,10 +238,9 @@
           (arRes && arRes.translatorAr ? '<p class="dossier-meta-line"><strong>المترجم:</strong> ' + esc(arRes.translatorAr) + '</p>' : '') +
           themesHtml +
         '</div>' +
-        '<div class="dossier-section">' +
-          '<h3>العمل الكامل على الويب</h3>' +
-          '<p class="dossier-prose">' + ((work.externalLinks || []).map(function (l) { return esc(l.source) + ': ' + esc(l.url); }).join('<br>') || 'لا رابط موثوق بعد') + '</p>' +
-        '</div>' +
+        (work.pdfDownload && work.pdfDownload.publisher
+          ? '<div class="dossier-section"><h3>الناشر</h3><p class="dossier-prose">' + esc(work.pdfDownload.publisher) + '</p></div>'
+          : '') +
         quotesHtml +
         '<div class="dossier-section">' +
           '<h3>عن المؤلف</h3>' +
@@ -266,6 +282,7 @@
     resolveDownloadInfo: resolveDownloadInfo,
     probeLocalPdf: probeLocalPdf,
     triggerDownload: triggerDownload,
+    startDownload: startDownload,
     renderPrintDossier: renderPrintDossier,
     formatDownloadStatusLabel: formatDownloadStatusLabel,
     isSafeExternalUrl: isSafeExternalUrl,
