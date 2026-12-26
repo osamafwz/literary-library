@@ -22,6 +22,8 @@ const ALLOWED_HOSTS = new Set([
   'www.bookleaks.com',
   'book-shadow.com',
   'foulabook.com',
+  'drive.google.com',
+  'drive.usercontent.google.com',
 ]);
 
 function isAllowedHost(hostname) {
