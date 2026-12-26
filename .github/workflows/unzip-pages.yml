@@ -1,5 +1,6 @@
 name: Unzip book/author pages
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'pages-*.zip'
@@ -27,14 +28,16 @@ jobs:
               exit 1
             fi
             unzip -oq "$z"
-            rm "$z"
+            git rm -q "$z"
           done
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for d in book author book-test assets js; do [ -d "$d" ] && git add -A -- "$d"; done
-          git add -A -- 'sitemap*.xml' 'pages-*.zip' 'test-pages.zip' 'sor-fix-*.zip' 404.html index.html 2>/dev/null || true
+          git add -A -- 'sitemap*.xml' 2>/dev/null || true
+          [ -f 404.html ] && git add -A -- 404.html
+          [ -f index.html ] && git add -A -- index.html
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git diff --cached --stat
           if git diff --cached --name-only | grep -q '^sor-fix-.*\.zip$'; then
