@@ -1,11 +1,9 @@
 name: Unzip book/author pages
 on:
-  workflow_dispatch:
   push:
     paths:
       - 'pages-*.zip'
       - 'test-pages.zip'
-      - 'sor-fix-*.zip'
 permissions:
   contents: write
 concurrency: unzip-pages
@@ -18,13 +16,14 @@ jobs:
       - name: Extract allowed paths only
         run: |
           set -e
-          for z in pages-*.zip test-pages.zip sor-fix-*.zip; do
+          for z in pages-*.zip test-pages.zip; do
             [ -f "$z" ] || continue
             echo "== $z"
             unzip -Z1 "$z"
-            if unzip -Z1 "$z" | grep -vE '^(book/|author/|book-test/|sitemap[^/]*\.xml$|js/)' | grep -q .; then
-              echo "REJECTED: zip contains paths outside allowed prefixes"
-              unzip -Z1 "$z" | grep -vE '^(book/|author/|book-test/|sitemap[^/]*\.xml$|js/)' | head -20
+            # Safety: list entries, reject anything outside allowed prefixes
+            if unzip -Z1 "$z" | grep -vE '^(book/|author/|book-test/|sitemap[^/]*\.xml$)' | grep -q .; then
+              echo "REJECTED: zip contains paths outside book/ author/ book-test/ sitemap*.xml"
+              unzip -Z1 "$z" | grep -vE '^(book/|author/|book-test/|sitemap[^/]*\.xml$)' | head -20
               exit 1
             fi
             unzip -oq "$z"
@@ -34,13 +33,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for d in book author book-test js; do [ -d "$d" ] && git add -A -- "$d"; done
+          for d in book author book-test; do [ -d "$d" ] && git add -A -- "$d"; done
           git add -A -- 'sitemap*.xml' 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git diff --cached --stat
-          if git diff --cached --name-only | grep -q '^sor-fix-.*\.zip$'; then
-            git commit -m "Fix homepage section counts"
-          else
-            git commit -m "صفحات كتب ومؤلفين للبحث (فك ضغط)"
-          fi
+          git commit -m "صفحات كتب ومؤلفين للبحث (فك ضغط)"
           git push
