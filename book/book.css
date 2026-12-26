@@ -1,0 +1,10 @@
+*{box-sizing:border-box}body{margin:0;background:#F7F0DE;color:#354641;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif}
+header{background:#354641;color:#F7F0DE;padding:1rem;display:flex;gap:1rem;align-items:baseline;justify-content:center}
+.brand{color:#F7F0DE;font-family:'Aref Ruqaa',Georgia,serif;font-size:1.6rem;text-decoration:none}header span{color:#D0B584}
+main{max-width:56rem;margin:0 auto;padding:2rem 1rem}article{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center}
+.cover{width:min(16rem,80vw);height:auto;border-radius:.5rem;box-shadow:0 .5rem 1.5rem rgba(53,70,65,.35)}
+h1{font-family:'Aref Ruqaa',Georgia,serif;font-size:2.2rem;margin:.2rem 0 1rem}.author{font-size:1.15rem}.author a{color:#627161}
+.pub{color:#627161}.dl{display:inline-block;background:#354641;color:#F7F0DE;padding:.9rem 2rem;border-radius:2rem;text-decoration:none;font-weight:700;font-size:1.1rem;margin-top:1rem}
+.dl:hover{background:#627161}.back{margin-top:1.5rem}.back a{color:#627161}footer{text-align:center;padding:1.5rem;color:#627161}
+ul.books{line-height:2.1;font-size:1.05rem}ul.books a{color:#354641;text-decoration:none}ul.books a:hover{text-decoration:underline}
+@media(max-width:600px){article{flex-direction:column;align-items:center;text-align:center}h1{font-size:1.8rem}}
