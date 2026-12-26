@@ -324,7 +324,6 @@
                 '<div class="portal-card__scrim"></div>' +
               '</div>' +
               '<div class="portal-card__body">' +
-                '<div class="portal-card__tag">' + Icons.feather({ size: 14 }) + ' القسم الأول</div>' +
                 '<h3 class="portal-card__title">الأدب العربي</h3>' +
                 '<p class="portal-card__desc">أعلام الأدب المصري الكلاسيكي والحديث ومشاهير الأدباء والمفكرين والشعراء العرب في الرواية والمسرح والفكر والشعر والمذكرات.</p>' +
                 '<div class="portal-card__footer">' +
@@ -339,7 +338,6 @@
                 '<div class="portal-card__scrim"></div>' +
               '</div>' +
               '<div class="portal-card__body">' +
-                '<div class="portal-card__tag">' + Icons.globe({ size: 14 }) + ' القسم الثاني · تحميل PDF</div>' +
                 '<h3 class="portal-card__title">الأدب العالمي</h3>' +
                 '<p class="portal-card__desc">أعظم الأدباء العالميين عبر التاريخ، مع زر تحميل PDF في صفحة كل عمل.</p>' +
                 '<div class="portal-card__footer">' +

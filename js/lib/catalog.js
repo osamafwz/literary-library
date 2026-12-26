@@ -65,7 +65,9 @@
   }
 
   function getWorkCount(authorId) {
-    return (worksByAuthorMap[authorId] || []).length;
+    var loaded = (worksByAuthorMap[authorId] || []).length;
+    var pre = (Meta.baseAuthorWorkCounts && Meta.baseAuthorWorkCounts[authorId]) || 0;
+    return Math.max(loaded, pre);
   }
 
   function sortAuthors(list, sortBy) {
@@ -270,9 +272,18 @@
       if (typeof worksByGenre[w.genreId] === 'number') worksByGenre[w.genreId]++;
     });
 
+    // Before deferred data loads only the base catalogue is present, so
+    // floor every count at the precomputed full-catalogue value in meta.js.
+    var pre = (Meta.sectionStats && Meta.sectionStats[sectionId]) || null;
+    if (pre) {
+      (Meta.genres || []).forEach(function (g) {
+        if (pre.authorsByGenre) authorsByGenre[g.id] = Math.max(authorsByGenre[g.id] || 0, pre.authorsByGenre[g.id] || 0);
+        if (pre.worksByGenre) worksByGenre[g.id] = Math.max(worksByGenre[g.id] || 0, pre.worksByGenre[g.id] || 0);
+      });
+    }
     return {
-      authorsTotal: authors.length,
-      worksTotal: works.length,
+      authorsTotal: Math.max(authors.length, (pre && pre.authorsTotal) || 0),
+      worksTotal: Math.max(works.length, (pre && pre.worksTotal) || 0),
       authorsByGenre: authorsByGenre,
       worksByGenre: worksByGenre
     };
