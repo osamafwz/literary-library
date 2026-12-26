@@ -1,13 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- سور الأزبكية: the catalogue is a hash-routed SPA (#/work/..., #/author/...).
-     Hash fragments are not separate crawlable URLs, so this sitemap lists
-     only the one real, crawlable page. Do NOT add #/... URLs here.
-     See REPORT.md (SPA limitation + prerender options). -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://osamafwz.github.io/literary-library/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<sitemap><loc>https://osamafwz.github.io/literary-library/sitemap-main.xml</loc><lastmod>2026-12-26</lastmod></sitemap>
+<sitemap><loc>https://osamafwz.github.io/literary-library/sitemap-books-1.xml</loc><lastmod>2026-12-26</lastmod></sitemap>
+</sitemapindex>
