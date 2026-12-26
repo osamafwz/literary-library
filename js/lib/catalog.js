@@ -17,34 +17,39 @@
     languageMap: {}
   };
 
-  var arabicAuthors = Array.isArray(window.LibraryArabicAuthors) ? window.LibraryArabicAuthors : [];
-  var worldAuthors = Array.isArray(window.LibraryWorldAuthors) ? window.LibraryWorldAuthors : [];
-  var arabicWorks = Array.isArray(window.LibraryArabicWorks) ? window.LibraryArabicWorks : [];
-  var worldWorks = Array.isArray(window.LibraryWorldWorks) ? window.LibraryWorldWorks : [];
+  var arabicAuthors = [], worldAuthors = [], arabicWorks = [], worldWorks = [];
+  var allAuthors = [], allWorks = [], authorMap = {}, workMap = {}, worksByAuthorMap = {};
 
-  var allAuthors = arabicAuthors.concat(worldAuthors);
-  var allWorks = arabicWorks.concat(worldWorks);
-
-  var authorMap = {};
-  allAuthors.forEach(function (a) {
-    if (a && a.id) authorMap[a.id] = a;
-  });
-
-  var workMap = {};
-  var worksByAuthorMap = {};
-  allWorks.forEach(function (w) {
-    if (!w || !w.id) return;
-    workMap[w.id] = w;
-    if (!worksByAuthorMap[w.authorId]) worksByAuthorMap[w.authorId] = [];
-    worksByAuthorMap[w.authorId].push(w);
-  });
-
-  // Sort each author's works by publicationYear ascending (keeping stable order)
-  Object.keys(worksByAuthorMap).forEach(function (aid) {
-    worksByAuthorMap[aid].sort(function (a, b) {
-      return (a.publicationYear || 0) - (b.publicationYear || 0);
+  // (Re)build indexes from the global data arrays. Called at load with the base
+  // catalogue, and again by js/app.js after the deferred data files arrive.
+  function rebuild() {
+    arabicAuthors = Array.isArray(window.LibraryArabicAuthors) ? window.LibraryArabicAuthors : [];
+    worldAuthors = Array.isArray(window.LibraryWorldAuthors) ? window.LibraryWorldAuthors : [];
+    arabicWorks = Array.isArray(window.LibraryArabicWorks) ? window.LibraryArabicWorks : [];
+    worldWorks = Array.isArray(window.LibraryWorldWorks) ? window.LibraryWorldWorks : [];
+    allAuthors = arabicAuthors.concat(worldAuthors);
+    allWorks = arabicWorks.concat(worldWorks);
+    authorMap = {};
+    allAuthors.forEach(function (a) { if (a && a.id) authorMap[a.id] = a; });
+    workMap = {};
+    worksByAuthorMap = {};
+    allWorks.forEach(function (w) {
+      if (!w || !w.id) return;
+      workMap[w.id] = w;
+      if (!worksByAuthorMap[w.authorId]) worksByAuthorMap[w.authorId] = [];
+      worksByAuthorMap[w.authorId].push(w);
     });
-  });
+    Object.keys(worksByAuthorMap).forEach(function (aid) {
+      worksByAuthorMap[aid].sort(function (a, b) {
+        return (a.publicationYear || 0) - (b.publicationYear || 0);
+      });
+    });
+    if (window.LibraryCatalog) {
+      window.LibraryCatalog.allAuthors = allAuthors;
+      window.LibraryCatalog.allWorks = allWorks;
+    }
+  }
+  rebuild();
 
   function norm(text) {
     return Search ? Search.normalizeArabic(text) : String(text || '').toLowerCase();
@@ -330,8 +335,8 @@
     var arabic = getSectionCounts('arabic');
     var world = getSectionCounts('world');
     return {
-      totalAuthors: allAuthors.length,
-      totalWorks: allWorks.length,
+      totalAuthors: Math.max(allAuthors.length, (Meta.totals && Meta.totals.authors) || 0),
+      totalWorks: Math.max(allWorks.length, (Meta.totals && Meta.totals.works) || 0),
       totalGenres: (Meta.genres || []).length,
       arabic: arabic,
       world: world
@@ -360,6 +365,7 @@
     getRelatedWorks: getRelatedWorks,
     searchAll: searchAll,
     getStats: getStats,
-    sortAuthors: sortAuthors
+    sortAuthors: sortAuthors,
+    rebuild: rebuild
   };
 })(window);

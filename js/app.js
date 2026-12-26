@@ -35,6 +35,51 @@
     return '<div style="text-align:center;margin-top:var(--space-8);"><button type="button" class="btn btn--secondary" data-action="show-more" data-kind="' + kind + '">عرض المزيد (' + shown + ' من ' + total + ')</button></div>';
   }
   var currentRoute = { name: 'home' };
+
+  // =========================================================================
+  // Lazy full-catalogue data (~13MB hindawi/gharb/harvest files).
+  // Homepage paints from the base catalogue only; the rest loads on first
+  // search focus/typing, opening search, or navigating to any non-home route.
+  // =========================================================================
+  var DEFERRED_DATA = [
+    'js/data/hindawi-1.js','js/data/hindawi-2.js','js/data/hindawi-3.js','js/data/hindawi-4.js',
+    'js/data/gharb-1.js','js/data/gharb-2.js','js/data/gharb-3.js','js/data/gharb-4.js',
+    'js/data/gharb-5.js','js/data/gharb-6.js','js/data/gharb-7.js','js/data/gharb-8.js',
+    'js/data/harvest-1.js','js/data/harvest-2.js','js/data/harvest-3.js','js/data/harvest-4.js',
+    'js/data/harvest-5.js','js/data/harvest-6.js','js/data/harvest-7.js'
+  ];
+  var fullDataState = 'idle'; // idle | loading | ready | failed
+  var fullDataWaiters = [];
+  function ensureFullData() {
+    if (fullDataState === 'ready') return Promise.resolve(true);
+    if (fullDataState === 'loading') return new Promise(function (res) { fullDataWaiters.push(res); });
+    fullDataState = 'loading';
+    var done = 0, failed = 0;
+    return new Promise(function (resolve) {
+      fullDataWaiters.push(resolve);
+      DEFERRED_DATA.forEach(function (src) {
+        var el = document.createElement('script');
+        el.src = src;
+        el.async = false; // preserve order
+        el.onload = el.onerror = function (ev) {
+          if (ev && ev.type === 'error') failed++;
+          if (++done === DEFERRED_DATA.length) {
+            fullDataState = failed ? 'failed' : 'ready';
+            if (Catalog && Catalog.rebuild) Catalog.rebuild();
+            var waiters = fullDataWaiters; fullDataWaiters = [];
+            waiters.forEach(function (r) { r(fullDataState === 'ready'); });
+          }
+        };
+        document.head.appendChild(el);
+      });
+    });
+  }
+  function dataLoadingHtml() {
+    return '<section class="page-section"><div class="container"><div class="empty-state">' +
+      '<span class="empty-state__icon">' + Icons.bookOpen({ size: 30 }) + '</span>' +
+      '<h1 class="empty-state__title">جارٍ تحميل فهرس السور…</h1>' +
+      '<p class="empty-state__desc">لحظات ويكتمل تحميل كل الكتب والمؤلفين.</p></div></div></section>';
+  }
   var activeOverlay = null;
   var lastFocusedEl = null;
 
@@ -207,36 +252,36 @@
             '<p class="hero__lead">ابحث عن العمل أو المؤلف، وافتح صفحة الكتاب، وحمّل النسخة الكاملة PDF بضغطة واحدة دون مغادرة السور.</p>' +
           '<div class="hero-marquee" aria-label="أغلفة مختارة من سور الأزبكية">' +
             '<div class="hero-marquee-track">' +
-              '<a class="hero-marquee-book" href="#/work/h85847308"><img src="assets/fan/qasr-al-shawq.png" alt="غلاف قصر الشوق" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g61345-1"><img src="assets/fan/kalimat-al-sirr.png" alt="غلاف كلمة السر" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g118943-1"><img src="assets/fan/al-komedia-al-ilahiya-al-jahim.png" alt="غلاف الكوميديا الإلهية: الجحيم" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g672-1"><img src="assets/fan/al-fil-al-azraq.png" alt="غلاف الفيل الأزرق" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/love-in-the-time-of-cholera"><img src="assets/fan/al-hubb-fi-zaman-al-kolera.png" alt="غلاف الحب في زمن الكوليرا" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/awlad-haratina"><img src="https://8ghrb.com/wp-content/uploads/2015/09/226.jpg" alt="غلاف أولاد حارتنا" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g463-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/6772664.jpg" alt="غلاف عمارة يعقوبيان" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g2701-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/97533751.jpg" alt="غلاف أرض زيكولا" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g495-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/6925580.jpg" alt="غلاف الخيميائي" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g3935-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/c42d6673-cd09-41f3-b983-9658fef28d97.jpg" alt="غلاف هاري بوتر وحجر الفيلسوف" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g1016-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/Coded.jpg" alt="غلاف شيفرة دافنشي" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g309-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/Books_LI3MH51.jpg" alt="غلاف قواعد العشق الأربعون" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/one-hundred-years-of-solitude"><img src="https://8ghrb.com/wp-content/uploads/2020/01/22-63.jpg" alt="غلاف مئة عام من العزلة" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g29912-1"><img src="https://8ghrb.com/wp-content/uploads/2016/05/22-473.png" alt="غلاف الأمير الصغير" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/nineteen-eighty-four"><img src="https://8ghrb.com/wp-content/uploads/2015/06/157555492.jpg" alt="غلاف 1984" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/h85847308" aria-hidden="true" tabindex="-1"><img src="assets/fan/qasr-al-shawq.png" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g61345-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/kalimat-al-sirr.png" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g118943-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/al-komedia-al-ilahiya-al-jahim.png" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g672-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/al-fil-al-azraq.png" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/love-in-the-time-of-cholera" aria-hidden="true" tabindex="-1"><img src="assets/fan/al-hubb-fi-zaman-al-kolera.png" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/awlad-haratina" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/09/226.jpg" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g463-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/6772664.jpg" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g2701-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/97533751.jpg" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g495-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/6925580.jpg" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g3935-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/c42d6673-cd09-41f3-b983-9658fef28d97.jpg" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g1016-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/Coded.jpg" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g309-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/Books_LI3MH51.jpg" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/one-hundred-years-of-solitude" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2020/01/22-63.jpg" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/g29912-1" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2016/05/22-473.png" alt="" loading="lazy" /></a>' +
-              '<a class="hero-marquee-book" href="#/work/nineteen-eighty-four" aria-hidden="true" tabindex="-1"><img src="https://8ghrb.com/wp-content/uploads/2015/06/157555492.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/h85847308"><img src="assets/fan/qasr-al-shawq.jpg" alt="غلاف قصر الشوق" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g61345-1"><img src="assets/fan/kalimat-al-sirr.jpg" alt="غلاف كلمة السر" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g118943-1"><img src="assets/fan/al-komedia-al-ilahiya-al-jahim.jpg" alt="غلاف الكوميديا الإلهية: الجحيم" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g672-1"><img src="assets/fan/al-fil-al-azraq.jpg" alt="غلاف الفيل الأزرق" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/love-in-the-time-of-cholera"><img src="assets/fan/al-hubb-fi-zaman-al-kolera.jpg" alt="غلاف الحب في زمن الكوليرا" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/awlad-haratina"><img src="assets/fan/awlad-haratina.jpg" alt="غلاف أولاد حارتنا" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g463-1"><img src="assets/fan/omaret-yacoubian.jpg" alt="غلاف عمارة يعقوبيان" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g2701-1"><img src="assets/fan/ard-zikola.jpg" alt="غلاف أرض زيكولا" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g495-1"><img src="assets/fan/al-khimiayi.jpg" alt="غلاف الخيميائي" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g3935-1"><img src="assets/fan/harry-potter.jpg" alt="غلاف هاري بوتر وحجر الفيلسوف" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g1016-1"><img src="assets/fan/shifrat-davinci.jpg" alt="غلاف شيفرة دافنشي" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g309-1"><img src="assets/fan/qawaed-al-ishq.jpg" alt="غلاف قواعد العشق الأربعون" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/one-hundred-years-of-solitude"><img src="assets/fan/miat-aam.jpg" alt="غلاف مئة عام من العزلة" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g29912-1"><img src="assets/fan/al-amir-al-saghir.jpg" alt="غلاف الأمير الصغير" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/nineteen-eighty-four"><img src="assets/fan/1984.jpg" alt="غلاف 1984" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/h85847308" aria-hidden="true" tabindex="-1"><img src="assets/fan/qasr-al-shawq.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g61345-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/kalimat-al-sirr.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g118943-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/al-komedia-al-ilahiya-al-jahim.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g672-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/al-fil-al-azraq.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/love-in-the-time-of-cholera" aria-hidden="true" tabindex="-1"><img src="assets/fan/al-hubb-fi-zaman-al-kolera.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/awlad-haratina" aria-hidden="true" tabindex="-1"><img src="assets/fan/awlad-haratina.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g463-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/omaret-yacoubian.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g2701-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/ard-zikola.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g495-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/al-khimiayi.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g3935-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/harry-potter.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g1016-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/shifrat-davinci.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g309-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/qawaed-al-ishq.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/one-hundred-years-of-solitude" aria-hidden="true" tabindex="-1"><img src="assets/fan/miat-aam.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/g29912-1" aria-hidden="true" tabindex="-1"><img src="assets/fan/al-amir-al-saghir.jpg" alt="" loading="lazy" /></a>' +
+              '<a class="hero-marquee-book" href="#/work/nineteen-eighty-four" aria-hidden="true" tabindex="-1"><img src="assets/fan/1984.jpg" alt="" loading="lazy" /></a>' +
             '</div>' +
             '<div class="hero-marquee-badge"><strong>' + stats.totalWorks + '</strong><span>عملًا للتحميل المباشر</span></div>' +
           '</div>' +
@@ -983,6 +1028,11 @@
   function renderCurrentRoute(scrollToTop) {
     currentRoute = parseRoute();
     renderHeaderFooter();
+    if (currentRoute.name !== 'home' && fullDataState !== 'ready') {
+      mainEl.innerHTML = dataLoadingHtml();
+      ensureFullData().then(function () { renderCurrentRoute(scrollToTop); });
+      return;
+    }
 
     var html = '';
     if (currentRoute.name === 'home') {
@@ -1110,6 +1160,7 @@
       return;
     }
     if (action === 'open-search') {
+      ensureFullData();
       openOverlay('search', UI.renderSearchModal());
       return;
     }
@@ -1336,11 +1387,27 @@
     }
   });
 
+
+  document.addEventListener('focusin', function (e) {
+    if (e.target && (e.target.id === 'hero-search-input' || e.target.id === 'search-modal-input' || e.target.id === 'search-page-input')) {
+      ensureFullData();
+    }
+  });
+
   // Live input handlers
   document.addEventListener('input', function (e) {
     var t = e.target;
     if (t.id === 'hero-search-input') {
       var dd = document.getElementById('hero-search-dropdown');
+      if (fullDataState !== 'ready') {
+        if (dd) dd.innerHTML = '<div class="search-dropdown"><div class="search-dropdown__empty">جارٍ تحميل فهرس السور…</div></div>';
+        ensureFullData().then(function () {
+          var input = document.getElementById('hero-search-input');
+          var box = document.getElementById('hero-search-dropdown');
+          if (input && box && input.value) box.innerHTML = UI.renderSearchDropdown(input.value);
+        });
+        return;
+      }
       if (dd) dd.innerHTML = UI.renderSearchDropdown(t.value);
       return;
     }
@@ -1350,6 +1417,14 @@
         var val = t.value.trim();
         if (!val) {
           resBox.innerHTML = '<div class="search-dropdown__empty">ابدأ الكتابة للبحث الفوري في الأدباء والأعمال...</div>';
+          return;
+        }
+        if (fullDataState !== 'ready') {
+          resBox.innerHTML = '<div class="search-dropdown__empty">جارٍ تحميل فهرس السور…</div>';
+          ensureFullData().then(function () {
+            var input = document.getElementById('search-modal-input');
+            if (input && input.value.trim()) input.dispatchEvent(new Event('input', { bubbles: true }));
+          });
           return;
         }
         var found = Catalog.searchAll(val, { authorLimit: 5, workLimit: 6 });
@@ -1432,7 +1507,7 @@
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (activeOverlay === 'search') closeOverlay();
-      else openOverlay('search', UI.renderSearchModal());
+      else { ensureFullData(); openOverlay('search', UI.renderSearchModal()); }
       return;
     }
     if (e.key === 'Escape' && activeOverlay) {

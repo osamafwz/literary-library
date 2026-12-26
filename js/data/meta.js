@@ -114,6 +114,7 @@
   }
 
   window.LibraryMeta = {
+    totals: { works: 40568, authors: 13977 },
     sections: sections,
     genres: genres,
     eras: eras,
