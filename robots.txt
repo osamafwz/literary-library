@@ -1,0 +1,10 @@
+# سور الأزبكية — https://osamafwz.github.io/literary-library/
+# NOTE: Crawlers only read robots.txt at the domain root
+# (https://osamafwz.github.io/robots.txt). This project-site copy is kept
+# ready for a future custom domain / root deployment and documents intent;
+# the sitemap below must ALSO be submitted manually in each webmaster tool.
+User-agent: *
+Allow: /literary-library/
+Disallow: /literary-library/fan-alternatives-preview.html
+
+Sitemap: https://osamafwz.github.io/literary-library/sitemap.xml
