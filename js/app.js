@@ -46,7 +46,7 @@
     'js/data/gharb-1.js','js/data/gharb-2.js','js/data/gharb-3.js','js/data/gharb-4.js',
     'js/data/gharb-5.js','js/data/gharb-6.js','js/data/gharb-7.js','js/data/gharb-8.js',
     'js/data/harvest-1.js','js/data/harvest-2.js','js/data/harvest-3.js','js/data/harvest-4.js',
-    'js/data/harvest-5.js','js/data/harvest-6.js','js/data/harvest-7.js'
+    'js/data/harvest-5.js','js/data/harvest-6.js','js/data/harvest-7.js','js/data/harvest-8.js'
   ];
   var fullDataState = 'idle'; // idle | loading | ready | failed
   var fullDataWaiters = [];
