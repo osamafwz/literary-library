@@ -42,7 +42,7 @@
   // search focus/typing, opening search, or navigating to any non-home route.
   // =========================================================================
   var DEFERRED_DATA = [
-    'js/data/hindawi-1.js','js/data/hindawi-2.js','js/data/hindawi-3.js','js/data/hindawi-4.js',
+    'js/data/hindawi-1.js','js/data/hindawi-2.js','js/data/hindawi-3.js','js/data/hindawi-4.js','js/data/hindawi-5.js',
     'js/data/gharb-1.js','js/data/gharb-2.js','js/data/gharb-3.js','js/data/gharb-4.js',
     'js/data/gharb-5.js','js/data/gharb-6.js','js/data/gharb-7.js','js/data/gharb-8.js',
     'js/data/harvest-1.js','js/data/harvest-2.js','js/data/harvest-3.js','js/data/harvest-4.js',
